@@ -1,0 +1,53 @@
+{
+
+    "sortBys": [
+        {
+            "id": "most_expensive",
+            "label": "Most Expensive",
+            "value": "most_expensive"
+        },
+        {
+            "id": "least_expensive",
+            "label": "Least Expensive",
+            "value": "least_expensive"
+        },
+        {
+            "id": "alphabetical_ascending",
+            "label": "Alphabetical Ascending",
+            "value": "alphabetical_ascending"
+        },
+        {
+            "id": "alphabetical_descending",
+            "label": "Alphabetical Descending",
+            "value": "alphabetical_descending"
+        }
+    ],
+    "categories": [
+        {
+            "id": "all",
+            "label": "All",
+            "value": "all"
+        },
+        {
+            "id": "men's clothing",
+            "label": "Men's Clothing",
+            "value": "men's clothing"
+        },
+        {
+            "id": "women's clothing",
+            "label": "Women's Clothing",
+            "value": "women's clothing"
+        },
+        {
+            "id": "jewelery",            
+            "label": "Jewelery",
+            "value": "jewelery"            
+        },
+        {
+            "id": "electronics",
+            "label": "Electronics",
+            "value": "electronics"  
+        }
+    ]
+
+}

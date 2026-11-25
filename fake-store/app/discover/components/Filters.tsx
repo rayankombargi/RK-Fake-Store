@@ -1,0 +1,89 @@
+'use client';
+
+import styles from './Filters.module.css'
+import { memo, useEffect, useState } from 'react';
+import filtersContent from '../../data/filtersData.json'
+import { useProductFilters } from './discoverContext';
+import { useSearchParams } from 'next/navigation';
+
+export interface sortByInstance {
+    id: string,
+    label: string,
+    value: string
+}
+export interface CategoryInstance {
+    id: string,
+    label: string,
+    value: string
+}
+
+export default memo(function Filter() {
+    
+    const { sortOrder, selectedCategory, itemsPerPage, setSortOrder, setSelectedCategory, setItemsPerPage} = useProductFilters();
+    const { minPrice, maxPrice, setMinPrice, setMaxPrice } = useProductFilters();
+    const { sortBys, categories } : {sortBys : sortByInstance[], categories : CategoryInstance[] } = filtersContent;
+
+    const searchParams = useSearchParams();
+    const searchQuery = searchParams.get("search"); 
+
+    useEffect(() => {
+        console.log("Render Discover Filter");
+    }, [])
+
+    return (
+        <>
+            {
+                (searchQuery && searchQuery != '' ) && (
+                    <div>
+                        <h2>Search Results for: {searchQuery}</h2>
+                    </div>
+                )
+            }
+            <div className={styles.filterContainer}>
+            <div className={styles.filterList}>
+                <label>Sort by:
+                    <select className={styles.filterSelector} defaultValue={sortOrder} onChange={(e) => setSortOrder(e.target.value)}>
+                        {
+                            sortBys.map((sort) => (
+                            <option value={sort.value} key={sort.id}>{sort.label}</option>  
+                            ))
+                        }
+                    </select>    
+                </label>
+
+                <label>Category: 
+                    <select className={styles.filterSelector} defaultValue={selectedCategory} onChange={(e) => setSelectedCategory(e.target.value)}>
+                        {
+                            categories.map((cat) => (
+                            <option value={cat.value} key={cat.id}>{cat.label}</option>  
+                            ))
+                        }
+                    </select>
+                </label>
+
+                <label>Items per page:
+                    <select className={styles.filterSelector} defaultValue={itemsPerPage} onChange={(e) => setItemsPerPage(Number(e.target.value))}>
+                        <option value={5}>5</option>
+                        <option value={10}>10</option>
+                        <option value={15}>15</option>
+                        <option value={20}>20</option>
+                    </select>        
+                </label>
+
+                <label >Min Price: 
+                    <input className={styles.filterSelector} placeholder='e.g. 0' 
+                        onChange={(e) => {e.target.value === '' ? setMinPrice(null) : setMinPrice(Number(e.target.value))}}
+                    ></input>                    
+                </label>
+
+                <label>Max Price: 
+                    <input className={styles.filterSelector} placeholder='e.g. 9999'
+                        onChange={(e) => {e.target.value === '' ? setMaxPrice(null) : setMaxPrice(Number(e.target.value))}}
+                    ></input>
+                </label>
+            </div>
+            </div>
+        </>
+    )
+})
+

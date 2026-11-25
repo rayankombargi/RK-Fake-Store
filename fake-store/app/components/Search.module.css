@@ -1,0 +1,81 @@
+.Search {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 70%;
+    gap: 5px;
+}
+.searchInputSubmit {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    gap: 5px;    
+}
+
+.searchBar {
+    width: 100%;
+    padding: 5px;
+}
+
+.searchButton {
+    background: var(--accent);
+    border: none;
+    border-radius: var(--button-radius);
+    padding: 5px;
+    min-width: 3rem;
+}
+
+.searchButton:hover {
+    cursor: pointer;
+    background: var(--accent-hover);
+}
+
+.searchSuggestions {
+    position: fixed;
+    top: 50.5px;
+    z-index: 12px;
+    background: var(--background);
+    box-shadow: 0 1px 3px rgb(0 0 0 / 0.3);
+    border-radius: var(--card-radius);
+    display: flex;
+    flex-direction: column;
+
+    max-height: 20%;
+    width: 40%;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+.suggRow {
+    padding: 10px;
+    display: flex;
+    flex-direction: row;
+
+    justify-content: flex-start;
+    gap: 10px;
+}
+.suggRow:hover {
+    cursor: pointer;
+    background: var(--background-hover);
+}
+
+.suggImage {
+    width: 10%;
+    height: 10%;
+    aspect-ratio: 1/1;
+    object-fit: contain;
+}
+
+.suggTitle {
+    width: 100%;
+    overflow-x: hidden;
+    text-align: start;
+    margin-left: 1rem;
+}
+
+.suggPrice {
+
+}

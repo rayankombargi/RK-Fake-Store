@@ -1,0 +1,111 @@
+'use client';
+
+import styles from './Search.module.css'
+import Image from 'next/image';
+import { memo, useMemo, useState, useEffect, useRef } from 'react'
+import { useRouter } from 'next/navigation';
+import { routes } from '../lib/routes';
+import { useProducts } from '../lib/MainContext';
+import { truncate } from '../lib/MainContext';
+
+
+export function SearchSuggestions({searchQuery, showSuggestions, setShowSuggestions} : {searchQuery : string, showSuggestions : boolean, setShowSuggestions : Function}) {
+    const {products} = useProducts();
+    const maxSuggNum = 10;
+    const filtered = useMemo(() => {
+        let list = [...products];
+        list = list.filter((p) => p.title.toLowerCase().includes(searchQuery.toLowerCase()));
+        list = list.slice(0,(maxSuggNum || list.length));
+        return list;
+    }, [products, searchQuery])
+    const maxTitleLen = 35;
+    
+    const suggsRef = useRef<HTMLDivElement | null>(null);
+    const hideSuggs = (event : MouseEvent) => {
+        if (suggsRef.current && !event.composedPath().includes(suggsRef.current)) {
+            setShowSuggestions(false);
+        }
+    }
+    useEffect(() => {
+        document.body.addEventListener('click', hideSuggs)
+        return () => {
+            document.body.removeEventListener('click', hideSuggs)
+        }
+    },[])
+
+    const router = useRouter();
+    const navToProduct = (key : number) => {
+        router.push(routes.product(key));
+    }
+    return (
+        <>
+        {
+            (filtered.length > 0 && showSuggestions) && (
+                <div ref={suggsRef} className={styles.searchSuggestions}>
+                    {
+                        filtered.map((p) => (
+                            <div key={p.id} className={styles.suggRow} onClick={() => navToProduct(p.id)}>
+                                <img
+                                    src={p.image}
+                                    width={8}
+                                    height={8}
+                                    sizes=''
+                                    alt=""
+                                    className={styles.suggImage}
+                                />
+                                <p className={styles.suggTitle}>{truncate(p.title,maxTitleLen)}</p>
+                                <p className={styles.suggPrice}>${p.price}</p>
+                            </div>
+                        ))
+                    }
+                </div>
+            )
+        }
+        </>
+
+    )
+}
+
+export default memo(function Search() {
+    const [currentQuery, setCurrQuery] = useState<string | null>(null);
+    const router = useRouter();
+    const [showSuggestions, setShowSuggestions] = useState(true);
+
+    const triggerSearch = () => {
+        currentQuery ? (
+            router.push(routes.search(encodeURIComponent(currentQuery ?? '')))
+        ) : (
+            router.push(routes.discover)
+        )
+    }
+
+    const keyTriggerSearch = (e: React.KeyboardEvent<HTMLInputElement>) => {
+        if (e.key == "Enter") {
+            triggerSearch();
+        }
+    }
+    return (
+        <div className={styles.Search}>
+            <div className={styles.searchInputSubmit}>
+                <input className={styles.searchBar} placeholder='search for product...'
+                    onChange={(e) => {setCurrQuery(e.target.value)}}
+                    onKeyDown={(e) => keyTriggerSearch(e)}
+                    onClick={() => setShowSuggestions(true)}
+                >
+                </input>
+                <button
+                    onClick={() => {triggerSearch; setShowSuggestions(false)}}
+                    className={styles.searchButton}
+                >
+                    <Image
+                        src='search_dark.svg'
+                        height={16}
+                        width={16}
+                        alt="search"
+                    ></Image>
+                </button>
+            </div>
+            {currentQuery && <SearchSuggestions searchQuery={currentQuery} showSuggestions={showSuggestions} setShowSuggestions={setShowSuggestions}/>}
+        </div>
+    )
+})

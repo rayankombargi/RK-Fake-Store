@@ -1,0 +1,95 @@
+.header {
+    background: var(--foreground);
+    position: sticky;
+    top: 0;
+    z-index: 10; 
+}
+
+.nav {
+    display: flex;
+    flex-direction: row;
+    padding: 0 50px;
+}
+.navLeft {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+}
+
+.navRight {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 20px;
+}
+
+.navLeft, .navRight {
+    width: 50%;
+}
+
+.links {
+    align-items: center;
+    justify-content: center;
+    display: flex;
+    flex-direction: row;
+    list-style-type: none;
+}
+
+.links li {
+    marker: none;
+}
+.link {
+    color: white;
+    text-decoration: none;
+    list-style: none;
+    text-align: center;
+}
+
+.loginSignup {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.accountOptions {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.loginButton {
+    background-color: var(--accent);
+    color: var(--background); 
+    border: none;
+    padding: 10px;
+    min-width: 4.5rem;
+    border-radius: var(--button-radius);   
+}
+
+.loginButton:hover {
+    background: var(--accent-hover);
+    cursor: pointer;
+}
+
+
+.accountOptionsPanel {
+    position: fixed;
+    top: 50.5px;
+    padding: 10px;
+    z-index: 12px;
+    background: var(--foreground);
+    border-radius: 0px 0px var(--card-radius) var(--card-radius);
+    display: flex;
+    flex-direction: column;
+    gap:10px;
+}
+
+.accountOptionsPanel Link:hover {
+    cursor: pointer;
+    scale: 1.1;
+}

@@ -1,0 +1,11 @@
+.shell {
+  display: flex;
+  flex: 1;
+  align-items: stretch;
+  min-height: calc(100vh - 149px);
+}
+
+.main {
+  flex: 1;
+  min-width: 0; /* lets wide content shrink instead of overflowing */
+}

@@ -1,0 +1,102 @@
+'use client';
+
+import styles from './Navbar.module.css'
+import { SITE_LINKS } from './site_links'
+import { useEffect, useState, memo, Suspense, useRef } from 'react';
+import Link from 'next/link'
+import Image from 'next/image';
+import Search from './Search';
+
+function AccountOptions() {
+    const user = null;
+    const [profileOptions, setProfileOptions] = useState(false);
+
+    useEffect(() => {
+        console.log("Render Navbar");
+    })
+
+
+    const toggleProfileOptions = () => {
+        setProfileOptions(!profileOptions);
+    }   
+    const hideProfOptions = (e : MouseEvent) => {
+        setProfileOptions(false);
+    } 
+    const profOptionsRef = useRef<HTMLDivElement | null>(null);
+    useEffect(() => {
+        document.body.addEventListener('click', hideProfOptions)
+        return () => {
+            document.body.removeEventListener('click', hideProfOptions)
+        }
+    },[])
+    
+    return (
+        <div className={styles.accountOptions}>
+            <button className={styles.loginButton} onClick={toggleProfileOptions}>
+                {user ? 'Profile' : 'Hello, Sign in'}
+            </button>
+
+            { profileOptions && 
+                (user ? (
+                    <div className={styles.accountOptionsPanel}>
+
+                    </div>
+                ) : (
+                    <div className={styles.accountOptionsPanel}>
+                        <Link href={SITE_LINKS.login.href} className={styles.link}>
+                            {SITE_LINKS.login.label}
+                        </Link>
+                        <Link href={SITE_LINKS.register.href} className={styles.link}>
+                            {SITE_LINKS.register.label}
+                        </Link>                        
+                    </div>
+                ))}
+        </div>
+    );
+}
+
+function Navbar() {
+    
+    return (
+        <header className={styles.header}>
+            <nav className={styles.nav}>
+                <div className={styles.navLeft}>
+                    <Link href={SITE_LINKS.home.href} className={styles.brand}>
+                        <Image 
+                            src='/shoppingBag_dark.svg'
+                            alt="Home"
+                            width={32}
+                            height={32}
+                            className={styles.logo}                    
+                        />
+
+                    </Link>
+                    <ul className='styles.links'>
+                    <li key={SITE_LINKS.discover.href}>
+                        <Link href={SITE_LINKS.discover.href} className={styles.link}>
+                            {SITE_LINKS.discover.label}
+                        </Link>
+                    </li>
+                    </ul>
+                </div>
+                <Suspense>
+                    <Search/>
+                </Suspense>
+                <div className={styles.navRight}>
+                    <AccountOptions/>
+                    <Link href={SITE_LINKS.cart.href} className={styles.cart}>
+                        <Image 
+                            src='/cart_dark.svg'
+                            alt="Cart"
+                            width={32}
+                            height={32}
+                            className={styles.logo}                    
+                        />   
+                    </Link>
+                </div>
+            </nav>
+        </header>
+    )
+}
+
+export default memo(Navbar)

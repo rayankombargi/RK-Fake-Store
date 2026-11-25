@@ -1,9 +1,0 @@
-Saturday 22, Sunday 23, Monday 24 November:
-- Initiated the NextJS project
-- Planned the pages.
-- Added header and footer
-- Started working on the products list pages
-
-Tuesday 25:
-- Need to finish products list (Discover page) make filter and list paging working
-- Need to make search bar working

@@ -1,0 +1,9 @@
+.productPanel {
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    background: var(--background);
+    box-shadow: 0 1px 3px rgb(0 0 0 / 0.3);
+}

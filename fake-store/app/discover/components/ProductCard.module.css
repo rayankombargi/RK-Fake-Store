@@ -1,0 +1,69 @@
+
+.card {
+    position: relative;
+    border-radius: var(--card-radius);
+    box-shadow: 0 1px 3px rgb(0 0 0 / 0.3);
+    border: 1px solid var(--border);
+    width: auto;
+    max-width: 250px;
+
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transition: transform 0.15s, border-color 0.15s;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent);
+  cursor: pointer;
+}
+
+.icon {
+  display: block;
+  width: 100%;
+  height: 100%;
+  /* max-width: 256;
+  max-height: 256; */
+  aspect-ratio: 1/1;
+  object-fit: contain;
+  
+}
+
+.cardInfo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-self: flex-start;
+    padding: 10px 5px;
+}
+
+.name {
+    display: block;
+    padding: 0.9rem 1rem 0;
+    font-size: 0.9rem;
+    font-weight: 600;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+    height: 70px;
+}
+
+.price {
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+.cartButton {
+    border-radius: var(--card-radius);
+    background: var(--accent);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    
+}
+
+.cartButton:hover {
+    scale: 1.1;
+    cursor: pointer;
+}
