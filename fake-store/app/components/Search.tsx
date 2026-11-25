@@ -84,26 +84,45 @@ export default memo(function Search() {
             triggerSearch();
         }
     }
+
+    const clearSearch = () => {
+        setCurrQuery(null);
+    }
     return (
         <div className={styles.Search}>
             <div className={styles.searchInputSubmit}>
-                <input className={styles.searchBar} placeholder='search for product...'
-                    onChange={(e) => {setCurrQuery(e.target.value)}}
-                    onKeyDown={(e) => keyTriggerSearch(e)}
-                    onClick={() => setShowSuggestions(true)}
-                >
-                </input>
-                <button
-                    onClick={() => {triggerSearch; setShowSuggestions(false)}}
-                    className={styles.searchButton}
-                >
-                    <Image
-                        src='search_dark.svg'
-                        height={16}
-                        width={16}
-                        alt="search"
-                    ></Image>
-                </button>
+                <div className={styles.searchInputWrapper}>
+                    <button
+                        onClick={() => {triggerSearch; setShowSuggestions(false)}}
+                        className={styles.searchButton}
+                    >
+                        <Image
+                            src='search_light.svg'
+                            height={16}
+                            width={16}
+                            alt="search"
+                        ></Image>
+                    </button>
+                    <input className={styles.searchBar} placeholder='search for product...' value={currentQuery ?? ''}
+                        onChange={(e) => {setCurrQuery(e.target.value)}}
+                        onKeyDown={(e) => keyTriggerSearch(e)}
+                        onClick={() => setShowSuggestions(true)}
+                    >
+                    </input>
+                    {currentQuery && (<button
+                        id='clear-search'
+                        onClick={() => {clearSearch(); setShowSuggestions(false)}}
+                        className={styles.clearButton}
+                    >
+                        <Image
+                            src='x_dark.svg'
+                            height={16}
+                            width={16}
+                            alt="search"
+                        ></Image>
+                    </button>
+                    )}
+                </div>
             </div>
             {currentQuery && <SearchSuggestions searchQuery={currentQuery} showSuggestions={showSuggestions} setShowSuggestions={setShowSuggestions}/>}
         </div>

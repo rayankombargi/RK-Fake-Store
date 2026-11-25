@@ -29,7 +29,7 @@ function AccountOptions() {
             document.body.removeEventListener('click', hideProfOptions)
         }
     },[])
-    
+
     return (
         <div className={styles.accountOptions}>
             <button className={styles.loginButton} onClick={toggleProfileOptions}>
@@ -63,7 +63,7 @@ function Navbar() {
                 <div className={styles.navLeft}>
                     <Link href={SITE_LINKS.home.href} className={styles.brand}>
                         <Image 
-                            src='/shoppingBag_dark.svg'
+                            src='/shoppingBag_light.svg'
                             alt="Home"
                             width={32}
                             height={32}
@@ -86,7 +86,7 @@ function Navbar() {
                     <AccountOptions/>
                     <Link href={SITE_LINKS.cart.href} className={styles.cart}>
                         <Image 
-                            src='/cart_dark.svg'
+                            src='/cart_light.svg'
                             alt="Cart"
                             width={32}
                             height={32}

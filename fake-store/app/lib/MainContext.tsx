@@ -1,7 +1,7 @@
 'use client';
 
 import { createContext, useContext, useEffect, useState, ReactNode } from "react";
-import { Product, getProducts } from "./productsApi";
+import { Product, getProducts } from "../services/productService";
 
 
 interface ProductsState {

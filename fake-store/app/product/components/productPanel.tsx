@@ -2,8 +2,7 @@
 import styles from './productPanel.module.css'
 import { memo, useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
-import { getSingleProduct } from "@/app/lib/productsApi";
-import { Product } from "@/app/lib/productsApi";
+import {Product, getSingleProduct} from '@/app/services/productService';
 
 export default memo(function ProductPanel() {
     const searchParams = useSearchParams();

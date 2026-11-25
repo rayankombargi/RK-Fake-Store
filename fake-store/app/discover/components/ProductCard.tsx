@@ -2,7 +2,7 @@
 
 import styles from './ProductCard.module.css'
 import {memo, useEffect, useState } from 'react';
-import { Product } from '@/app/lib/productsApi';
+import { Product } from '@/app/services/productService';
 import { truncate } from '@/app/lib/MainContext';
 import { useRouter } from 'next/navigation';
 import { routes } from '@/app/lib/routes';

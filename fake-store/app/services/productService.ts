@@ -1,4 +1,5 @@
 import axios from "axios";
+    
 
 export interface Product {
     id: number;
@@ -28,7 +29,7 @@ export async function getSingleProduct(id : number): Promise<Product | null> {
     try {
         const response = await axios.get<Product>(`https://fakestoreapi.com/products/${id}`)
         if (response) {
-            console.log(response.data);
+            //console.log(response.data);
         } else {
             throw ("Couldn't fetch specific product");
         }
@@ -38,3 +39,6 @@ export async function getSingleProduct(id : number): Promise<Product | null> {
         return null;
     }
 }
+
+
+

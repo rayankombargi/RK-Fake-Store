@@ -15,15 +15,33 @@
     gap: 5px;    
 }
 
+.searchInputWrapper {
+    display: flex;
+    flex-direction: row;
+    background: var(--background);
+    border-radius: var(--card-radius);
+    width: 100%;
+}
+
 .searchBar {
     width: 100%;
     padding: 5px;
+    border: none;
+    border-radius: var(--card-radius);
+    background: var(--background);
+}
+.searchBar:focus {
+    outline: none;
+}
+
+.searchInputWrapper:focus-within {
+    outline: 2px solid var(--accent);
 }
 
 .searchButton {
     background: var(--accent);
     border: none;
-    border-radius: var(--button-radius);
+    border-radius: var(--card-radius) 0 0 var(--card-radius);
     padding: 5px;
     min-width: 3rem;
 }
@@ -31,6 +49,14 @@
 .searchButton:hover {
     cursor: pointer;
     background: var(--accent-hover);
+}
+
+.clearButton {
+    background: transparent;
+    border: none;
+}
+.clearButton:hover {
+    cursor: pointer;
 }
 
 .searchSuggestions {
