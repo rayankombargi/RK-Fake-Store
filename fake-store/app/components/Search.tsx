@@ -4,9 +4,9 @@ import styles from './Search.module.css'
 import Image from 'next/image';
 import { memo, useMemo, useState, useEffect, useRef } from 'react'
 import { useRouter } from 'next/navigation';
-import { routes } from '../lib/routes';
-import { useProducts } from '../lib/MainContext';
-import { truncate } from '../lib/MainContext';
+import { routes } from '@/app/utils/routes';
+import { useProducts } from '../context/MainContext';
+import { truncate } from '../context/MainContext';
 
 
 export function SearchSuggestions({searchQuery, showSuggestions, setShowSuggestions} : {searchQuery : string, showSuggestions : boolean, setShowSuggestions : Function}) {

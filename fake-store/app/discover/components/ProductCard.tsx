@@ -3,9 +3,9 @@
 import styles from './ProductCard.module.css'
 import {memo, useEffect, useState } from 'react';
 import { Product } from '@/app/services/productService';
-import { truncate } from '@/app/lib/MainContext';
+import { truncate } from '@/app/context/MainContext';
 import { useRouter } from 'next/navigation';
-import { routes } from '@/app/lib/routes';
+import { routes } from '@/app/utils/routes';
 
 export default memo(function ProductCard({product} : {product : Product}) {
     const router = useRouter();

@@ -1,15 +1,17 @@
 import styles from './product.module.css'
 import { Suspense } from 'react';
-import ProductPanel from './components/productPanel';
-
+import ProductContainer from './components/productContainer';
+import ProductProvider from '../context/productContext';
 export default function Product() {
     
     return (
         <Suspense>
-        <div className={styles.product}>
-            <ProductPanel/>
-        </div>
-        </Suspense>
+        <ProductProvider>
 
+            <div className={styles.product}>
+                <ProductContainer/>
+            </div>
+        </ProductProvider>
+        </Suspense>
     )
 }

@@ -1,6 +1,6 @@
 
 import styles from './discover.module.css'
-import DiscoverProvider from './components/discoverContext';
+import DiscoverProvider from '../context/discoverContext';
 import Filters from './components/Filters';
 import ProductList from './components/ProductList';
 import { Suspense } from 'react';

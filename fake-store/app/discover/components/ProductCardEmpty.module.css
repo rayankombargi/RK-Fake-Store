@@ -1,0 +1,77 @@
+/* Skeleton twin of ProductCard: same box sizes so the layout doesn't shift on load */
+.card {
+    position: relative;
+    border-radius: var(--card-radius);
+    box-shadow: 0 1px 3px rgb(0 0 0 / 0.3);
+    border: 1px solid var(--border);
+    width: auto;
+    max-width: 250px;
+
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.icon {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1/1;
+}
+
+.cardInfo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 10px 5px;
+}
+
+/* Matches ProductCard's .name (padding + 70px height) */
+.name {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 0.9rem 1rem 0;
+    height: 70px;
+}
+
+.nameLine {
+    height: 0.9rem;
+    width: 100%;
+    border-radius: 4px;
+}
+
+.nameLineShort {
+    width: 60%;
+}
+
+.price {
+    width: 50%;
+    height: 1rem;
+    margin: 0.4rem 0 0.6rem;
+    border-radius: 4px;
+}
+
+/* Matches ProductCard's .cartButton size */
+.cartButton {
+    width: 8.5rem;
+    height: 2.4rem;
+    border-radius: var(--card-radius);
+}
+
+.skeleton {
+    background: linear-gradient(90deg, var(--background-hover) 25%, #e6e6e6 50%, var(--background-hover) 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.4s infinite linear;
+}
+
+@keyframes shimmer {
+    to { background-position: -200% 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .skeleton {
+        animation: none;
+    }
+}

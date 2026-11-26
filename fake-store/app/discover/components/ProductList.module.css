@@ -37,3 +37,8 @@
     cursor: pointer;
     background: var(--accent-hover);
 }
+
+.empty {
+    text-align: center;
+    padding: 2rem;
+}

@@ -3,7 +3,7 @@
 import styles from './Filters.module.css'
 import { memo, useEffect, useState } from 'react';
 import filtersContent from '../../data/filtersData.json'
-import { useProductFilters } from './discoverContext';
+import { useProductFilters } from '../../context/discoverContext';
 import { useSearchParams } from 'next/navigation';
 
 export interface sortByInstance {
@@ -35,7 +35,7 @@ export default memo(function Filter() {
             {
                 (searchQuery && searchQuery != '' ) && (
                     <div>
-                        <h2>Search Results for: {searchQuery}</h2>
+                        <h2 className={styles.searchResult}>Search Results for: {searchQuery}</h2>
                     </div>
                 )
             }

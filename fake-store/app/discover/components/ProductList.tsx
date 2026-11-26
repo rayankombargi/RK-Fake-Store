@@ -3,9 +3,10 @@
 import styles from './ProductList.module.css'
 import { memo, useEffect, useState, useMemo, useRef, RefObject } from 'react'
 import ProductCard from './ProductCard';
-import { useProducts } from '@/app/lib/MainContext';
-import { useProductFilters } from './discoverContext';
+import { useProducts } from '@/app/context/MainContext';
+import { useProductFilters } from '../../context/discoverContext';
 import { useSearchParams } from 'next/navigation';
+import ProductCardEmpty from './ProductCardEmpty';
 
 function ProdListNav({currPage, setCurrPage, lastPage} : {currPage : number, setCurrPage : Function, lastPage : number}) {
     
@@ -102,32 +103,40 @@ export default memo(function ProductList() {
         setCurrPage(1);
     }, [sortOrder, selectedCategory, itemsPerPage, minPrice, maxPrice, setCurrPage])
 
+    if (loading) {
+        // return (
+        //     <p>Loading...</p>
+        // )
+        return (
+            <div className={styles.productList}>
+                <div className={styles.productsContainer}>
+                    {Array.from({ length: itemsPerPage }).map((_, i) => (
+                        <ProductCardEmpty key={i}/>
+                    ))}
+                </div>
+            </div>
+        )
+    }
     return (
         <div className={styles.productList}>
-            { loading ? (
-                <p>Loading...</p>
-            ) : (
-                <>
-                    {
-                        visible.length > 0 ? (
-                            <>
-                            <ProdListNav currPage={currPage} setCurrPage={setCurrPage} lastPage={lastPage}/>
-                                <div className={styles.productsContainer}>
-                                    {visible.map((prod) => (
-                                        <ProductCard product={prod} key={prod.id}/>
-                                        ))
-                                    }
-                                </div>
-                            <ProdListNav currPage={currPage} setCurrPage={setCurrPage} lastPage={lastPage}/>
-                            </>
-                        ) : (
-                            <div>
-                                <p>Couldn't find what you're looking for</p>
-                            </div>
-                        )
-                    }                
-                </>
-            )}
+            {
+                visible.length > 0 ? (
+                    <>
+                    <ProdListNav currPage={currPage} setCurrPage={setCurrPage} lastPage={lastPage}/>
+                    <div className={styles.productsContainer}>
+                        {visible.map((prod) => (
+                            <ProductCard product={prod} key={prod.id}/>
+                            ))
+                        }
+                    </div>
+                    <ProdListNav currPage={currPage} setCurrPage={setCurrPage} lastPage={lastPage}/>
+                    </>
+                ) : (
+                    <div>
+                        <p className={styles.empty}>Couldn't find what you're looking for</p>
+                    </div>
+                )
+            }               
         </div>
     )
 })

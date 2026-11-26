@@ -4,7 +4,7 @@ import "./globals.css";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import AppShell from "./components/AppShell";
-import { MainProvider } from "./lib/MainContext";
+import { MainProvider } from "./context/MainContext";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
