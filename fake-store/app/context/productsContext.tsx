@@ -4,12 +4,10 @@ import { createContext, useContext, useState, ReactNode } from "react";
 
 export interface FiltersState {
     sortOrder: string,
-    selectedCategory: string,
     minPrice: number | null,
     maxPrice: number | null,
     itemsPerPage: number,
     setSortOrder: Function,
-    setSelectedCategory: Function,
     setItemsPerPage: Function,
     setMinPrice: Function,
     setMaxPrice: Function
@@ -17,15 +15,14 @@ export interface FiltersState {
 
 const FiltersContext = createContext<FiltersState | null>(null);
 
-export default function DiscoverProvider({children} : {children : ReactNode}) {
+export default function ProductsProvider({children} : {children : ReactNode}) {
     const [sortOrder, setSortOrder] = useState('most_relevent');
-    const [selectedCategory, setSelectedCategory] = useState('all')
     const [minPrice, setMinPrice] = useState<number | null>(null);
     const [maxPrice, setMaxPrice] = useState<number | null>(null);
     const [itemsPerPage, setItemsPerPage] = useState(20);
 
     return (
-        <FiltersContext.Provider value={{sortOrder, selectedCategory, minPrice, maxPrice, itemsPerPage, setSortOrder, setSelectedCategory, setItemsPerPage, setMinPrice, setMaxPrice}}>
+        <FiltersContext.Provider value={{sortOrder, minPrice, maxPrice, itemsPerPage, setSortOrder, setItemsPerPage, setMinPrice, setMaxPrice}}>
             {children}
         </FiltersContext.Provider>
     )

@@ -4,9 +4,10 @@ import styles from './ProductList.module.css'
 import { memo, useEffect, useState, useMemo, useRef, RefObject } from 'react'
 import ProductCard from './ProductCard';
 import { useProducts } from '@/app/context/MainContext';
-import { useProductFilters } from '../../context/discoverContext';
+import { useProductFilters } from '../../context/productsContext';
 import { useSearchParams } from 'next/navigation';
 import ProductCardEmpty from './ProductCardEmpty';
+import { toCategory } from '@/app/utils/routes';
 
 function ProdListNav({currPage, setCurrPage, lastPage} : {currPage : number, setCurrPage : Function, lastPage : number}) {
     
@@ -46,15 +47,17 @@ function ProdListNav({currPage, setCurrPage, lastPage} : {currPage : number, set
     
 export default memo(function ProductList() {
     const {products, loading} = useProducts();
-    const {sortOrder, selectedCategory, itemsPerPage, minPrice, maxPrice} = useProductFilters();
+    const {sortOrder, itemsPerPage, minPrice, maxPrice} = useProductFilters();
     const searchParams = useSearchParams();
     const searchQuery = searchParams.get("search");
+    const categoryParam = searchParams.get("category");
+    const category = toCategory(String(categoryParam)) ?? 'all'
 
     const filtered = useMemo(() => {
         let list = [...products];
 
-        if (selectedCategory != 'all') {
-            list = list.filter(p => p.category === selectedCategory);
+        if (category != 'all') {
+            list = list.filter(p => p.category === category);
         }
         if (searchQuery && searchQuery != "") {
             list = list.filter(p => p.title.toLowerCase().includes(searchQuery.toString().toLowerCase()) || p.description.toLowerCase().includes(searchQuery.toString().toLowerCase()))
@@ -83,7 +86,7 @@ export default memo(function ProductList() {
             )
         }
         return list;
-    }, [products, sortOrder, selectedCategory, searchQuery, minPrice, maxPrice])
+    }, [products, sortOrder, category, searchQuery, minPrice, maxPrice])
 
     const lastPage = useMemo(() => {
         return Math.max(1, Math.ceil(filtered.length/itemsPerPage));
@@ -99,9 +102,9 @@ export default memo(function ProductList() {
 
 
     useEffect(() => {
-        console.log("Filters in ProductList: ", sortOrder, selectedCategory, itemsPerPage, minPrice, maxPrice);
+        console.log("Filters in ProductList: ", sortOrder, category, itemsPerPage, minPrice, maxPrice);
         setCurrPage(1);
-    }, [sortOrder, selectedCategory, itemsPerPage, minPrice, maxPrice, setCurrPage])
+    }, [sortOrder, category, itemsPerPage, minPrice, maxPrice, setCurrPage])
 
     if (loading) {
         // return (

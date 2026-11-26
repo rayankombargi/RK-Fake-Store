@@ -1,9 +1,9 @@
-.discover {
+.products {
     display: flex;
     flex-direction: column;
     gap: 10px;
 }
 
-.discoverTitle{
+.productsTitle{
     text-align: center;
 }

@@ -3,8 +3,8 @@
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
     gap: 2rem;
-    width: min(100%, 1000px);
-    margin: 1.5rem auto;
+    /* width: 100%; */
+    margin: 1.5rem ;
     padding: 1.5rem;
     background: var(--background);
     color: var(--foreground);
@@ -124,7 +124,7 @@
 
 /* Mobile: stack */
 @media (max-width: 700px) {
-    .productPanel {
+    .productContainer {
         grid-template-columns: 1fr;
         gap: 1rem;
         padding: 1rem;

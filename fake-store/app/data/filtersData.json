@@ -29,12 +29,12 @@
             "value": "all"
         },
         {
-            "id": "men's clothing",
+            "id": "men_clothing",
             "label": "Men's Clothing",
             "value": "men's clothing"
         },
         {
-            "id": "women's clothing",
+            "id": "women_clothing",
             "label": "Women's Clothing",
             "value": "women's clothing"
         },

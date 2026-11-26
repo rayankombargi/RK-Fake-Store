@@ -1,8 +1,30 @@
+import filterData from '@/app/data/filtersData.json'
+
+const validCategories = new Set(
+    filterData.categories
+    .map((c) => c.value)
+    .filter((v) => v !== 'all')
+)
+
+export function toCategory(value?: string | null): string | undefined {
+    return value && validCategories.has(value) ? value : undefined;
+}
+
+
 export const routes = {
     home: '/',
-    discover: '/discover',
+    products: '/products',
     search: (search?: string) =>
-        search ? `/discover?search=${encodeURIComponent(search)}` : '/discover',
-    product: (id: number) => `/product?productId=${id}`,
+        search ? `/products?search=${encodeURIComponent(search)}` : '/products',
+    productsFilter: (category?: string | null, search?: string | null) => {
+        const params = new URLSearchParams();
+        const validCategory = toCategory(category);
+        const trimmedSearch = search?.trim();
+        if (validCategory) params.set('category', validCategory);
+        if (trimmedSearch) params.set('search', trimmedSearch);
+        const qs = params.toString();
+        return qs ? `/products?${qs}` : '/products';
+    },
+    product: (id: number) => `/products/${id}`,
     cart: '/cart',
 };

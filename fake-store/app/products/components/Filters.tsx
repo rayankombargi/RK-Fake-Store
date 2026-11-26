@@ -3,8 +3,9 @@
 import styles from './Filters.module.css'
 import { memo, useEffect, useState } from 'react';
 import filtersContent from '../../data/filtersData.json'
-import { useProductFilters } from '../../context/discoverContext';
-import { useSearchParams } from 'next/navigation';
+import {routes, toCategory} from '@/app/utils/routes'
+import { useProductFilters } from '../../context/productsContext';
+import { useSearchParams, useRouter } from 'next/navigation';
 
 export interface sortByInstance {
     id: string,
@@ -19,13 +20,20 @@ export interface CategoryInstance {
 
 export default memo(function Filter() {
     
-    const { sortOrder, selectedCategory, itemsPerPage, setSortOrder, setSelectedCategory, setItemsPerPage} = useProductFilters();
+    const router = useRouter();
+
+    const { sortOrder, itemsPerPage, setSortOrder, setItemsPerPage} = useProductFilters();
     const { minPrice, maxPrice, setMinPrice, setMaxPrice } = useProductFilters();
     const { sortBys, categories } : {sortBys : sortByInstance[], categories : CategoryInstance[] } = filtersContent;
 
     const searchParams = useSearchParams();
     const searchQuery = searchParams.get("search"); 
+    const selectedCategory = searchParams.get("category")
+    const category = toCategory(String(selectedCategory)) ?? 'all';
 
+    const triggerFilterReload = (cat : string) => {
+        router.push(routes.productsFilter(cat, searchQuery));
+    }
     useEffect(() => {
         console.log("Render Discover Filter");
     }, [])
@@ -52,7 +60,7 @@ export default memo(function Filter() {
                 </label>
 
                 <label>Category: 
-                    <select className={styles.filterSelector} defaultValue={selectedCategory} onChange={(e) => setSelectedCategory(e.target.value)}>
+                    <select className={styles.filterSelector} defaultValue={category} onChange={(e) => triggerFilterReload(e.target.value)}>
                         {
                             categories.map((cat) => (
                             <option value={cat.value} key={cat.id}>{cat.label}</option>  

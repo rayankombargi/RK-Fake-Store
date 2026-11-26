@@ -11,7 +11,7 @@ export const SITE_LINKS = {
     },
     'discover': {
         label: 'Discover',
-        href: '/discover'
+        href: '/products'
     },
     'login': {
         label: 'Login',

@@ -2,7 +2,6 @@
 
 import { createContext, useContext, useState, ReactNode, useEffect } from "react";
 import {Product, getSingleProduct } from "../services/productService";
-import { useSearchParams } from "next/navigation";
 interface ProductState {
     product: Product | null;
     loading: boolean;
@@ -10,11 +9,9 @@ interface ProductState {
 
 const ProductContext = createContext<ProductState | null>(null);
 
-export default function ProductProvider({children} : {children : ReactNode}) {
+export default function ProductProvider({children, productId} : {children : ReactNode, productId : number}) {
     const [product, setProduct] = useState<Product | null>(null)
     const [loading, setLoading] = useState(true);
-    const searchParams = useSearchParams();
-    const productId = Number(searchParams.get('productId'))
 
     useEffect(() => {
         setLoading(true);

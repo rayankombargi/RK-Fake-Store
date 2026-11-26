@@ -3,8 +3,8 @@
 import styles from './Search.module.css'
 import Image from 'next/image';
 import { memo, useMemo, useState, useEffect, useRef } from 'react'
-import { useRouter } from 'next/navigation';
-import { routes } from '@/app/utils/routes';
+import { useRouter, useSearchParams } from 'next/navigation';
+import { routes, toCategory } from '@/app/utils/routes';
 import { useProducts } from '../context/MainContext';
 import { truncate } from '../context/MainContext';
 
@@ -68,14 +68,17 @@ export function SearchSuggestions({searchQuery, showSuggestions, setShowSuggesti
 
 export default memo(function Search() {
     const [currentQuery, setCurrQuery] = useState<string | null>(null);
+    const searchParams = useSearchParams();
+    const category = toCategory(searchParams.get("category")) ?? "all";
     const router = useRouter();
     const [showSuggestions, setShowSuggestions] = useState(true);
 
     const triggerSearch = () => {
         currentQuery ? (
-            router.push(routes.search(encodeURIComponent(currentQuery ?? '')))
+            //router.push(routes.search(encodeURIComponent(currentQuery ?? '')))
+            router.push(routes.productsFilter(category, encodeURIComponent(currentQuery ?? '')))
         ) : (
-            router.push(routes.discover)
+            router.push(routes.products)
         )
     }
 
@@ -93,7 +96,7 @@ export default memo(function Search() {
             <div className={styles.searchInputSubmit}>
                 <div className={styles.searchInputWrapper}>
                     <button
-                        onClick={() => {triggerSearch; setShowSuggestions(false)}}
+                        onClick={() => {triggerSearch(); setShowSuggestions(false)}}
                         className={styles.searchButton}
                     >
                         <Image
