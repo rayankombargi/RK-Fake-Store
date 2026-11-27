@@ -30,6 +30,7 @@
     padding: 10px;
     min-width: 4rem;
     border-radius: var(--button-radius);
+    box-shadow: 0 1px 3px rgb(0 0 0 / 0.3);
     border: none;
 }
 

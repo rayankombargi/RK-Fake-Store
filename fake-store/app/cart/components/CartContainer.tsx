@@ -1,0 +1,84 @@
+'use client';
+import Image from 'next/image';
+import styles from './CartContainer.module.css'
+import { useEffect, useState } from 'react';
+import { useCart } from '@/app/context/MainContext';
+import { useCartDetails } from '@/app/context/cartContext';
+import { truncate } from '@/app/context/MainContext';
+import ProceedToCheckoutSection from './CheckoutContainer';
+import { useRouter } from 'next/navigation';
+import { routes } from '@/app/utils/routes';
+
+export default function CartContainer() {
+    const { cart, setCart } = useCart();
+    const maxItemTitleLength = 45;
+    const {cartItems, totalBill, loadingCartDetails} = useCartDetails();
+    const router = useRouter();
+
+    const triggerRemoveFromCart = (id : number) => {
+        setCart((cart: Record<number, number>) => {
+            const next = {...cart};
+            const quantity = (next[id] ?? 0) - 1;
+
+            if (quantity > 0) {
+                next[id] = quantity
+            } else {
+                delete next[id];
+            }
+            return next;
+        })
+    }
+
+    const directToProduct = (id : number) => {
+        router.push(routes.product(id));
+    }
+
+    if (loadingCartDetails) {
+        return (
+            <div className={styles.cartContainer}>
+                <p className={styles.loading}>Loading Cart...</p>
+            </div>
+        )
+    }
+
+    return (
+        <div className={styles.cartContainer}>
+        {
+            cartItems.length > 0 ? (
+                <>
+                <div className={styles.cartItemList}>
+                    {cartItems.map((prod, index) => (
+                        <div className={styles.cartItemRow} key={index} onClick={() => directToProduct(prod.id)}>
+                            <img
+                                src={prod.image}
+                                height={38}
+                                width={32}
+                                alt=""
+                                className={styles.itemIcon}
+                            />
+                            <p className={styles.cartItemTitle}>{truncate(prod.title,maxItemTitleLength)}</p>
+                            <p>${prod.price}</p>
+                            <p>x{cart[prod.id]}</p>
+                            <button type="button" className={styles.removeButton} aria-label={`Remove ${prod.title} from cart`} 
+                                onClick={() => triggerRemoveFromCart(prod.id)}
+                            >
+                                <Image className={styles.removeIcon}
+                                    src='/x_light.svg'
+                                    height={32}
+                                    width={32}
+                                    alt=""
+                                />
+                            </button>
+                        </div>
+                    ))}
+                </div>
+                <ProceedToCheckoutSection totalBill={totalBill}/>
+                </>
+            ) : (
+                <p className={styles.empty}>No products added to the cart!</p>
+            )
+        }
+        </div>
+
+    )
+}

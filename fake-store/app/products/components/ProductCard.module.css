@@ -57,6 +57,7 @@
 .cartButton {
     border-radius: var(--card-radius);
     background: var(--accent);
+    box-shadow: 0 1px 3px rgb(0 0 0 / 0.3);
     color: white;
     border: none;
     padding: 10px 20px;

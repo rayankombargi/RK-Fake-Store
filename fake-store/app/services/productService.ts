@@ -1,5 +1,4 @@
 import axios from "axios";
-    
 
 export interface Product {
     id: number;
@@ -37,6 +36,22 @@ export async function getSingleProduct(id : number): Promise<Product | null> {
     } catch (e) {
         console.error("Error fetching specific product: ", e);
         return null;
+    }
+}
+
+export async function getProductsFromCart(cart: Record<number, number>): Promise<Product[]> {
+    try {
+        const ids = Object.keys(cart).map(Number);
+        const results = await Promise.all(
+            ids.map((id) => getSingleProduct(id))
+        );
+        
+        return results.filter((p): p is Product => p !== null);
+        
+
+    } catch (e) {
+        console.error("Error fetching set of products from indices: ", e);
+        return [];
     }
 }
 

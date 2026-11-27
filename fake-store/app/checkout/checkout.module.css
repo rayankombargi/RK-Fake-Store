@@ -1,0 +1,8 @@
+.checkout {
+    display: flex;
+    flex-direction: column;
+}
+
+.checkoutTitle {
+    text-align: center;
+}

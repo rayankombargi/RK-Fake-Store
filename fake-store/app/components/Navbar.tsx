@@ -2,10 +2,11 @@
 
 import styles from './Navbar.module.css'
 import { SITE_LINKS } from './site_links'
-import { useEffect, useState, memo, Suspense, useRef } from 'react';
+import { useEffect, useState, useMemo, memo, Suspense, useRef } from 'react';
 import Link from 'next/link'
 import Image from 'next/image';
 import Search from './Search';
+import { useCart } from '../context/MainContext';
 
 function AccountOptions() {
     const user = null;
@@ -56,7 +57,11 @@ function AccountOptions() {
 }
 
 function Navbar() {
-    
+    const {cart} = useCart();
+    const totalCartItems = useMemo(
+        () => Object.values(cart).reduce((sum, qty) => sum + qty, 0),
+        [cart]
+    )
     return (
         <header className={styles.header}>
             <nav className={styles.nav}>
@@ -84,15 +89,19 @@ function Navbar() {
                 </Suspense>
                 <div className={styles.navRight}>
                     <AccountOptions/>
-                    <Link href={SITE_LINKS.cart.href} className={styles.cart}>
-                        <Image 
-                            src='/cart_light.svg'
-                            alt="Cart"
-                            width={32}
-                            height={32}
-                            className={styles.logo}                    
-                        />   
-                    </Link>
+                    <div className={styles.cart}>
+                        <Link href={SITE_LINKS.cart.href} className={styles.cartIcon}>
+                            <Image 
+                                src='/cart_light.svg'
+                                alt="Cart"
+                                width={32}
+                                height={32}
+                                className={styles.logo}                    
+                            />   
+                        </Link>
+                        {totalCartItems > 0 && (<p>{totalCartItems}</p>)}
+                    </div>
+
                 </div>
             </nav>
         </header>

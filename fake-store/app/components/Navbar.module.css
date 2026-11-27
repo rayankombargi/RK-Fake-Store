@@ -93,3 +93,15 @@
     cursor: pointer;
     scale: 1.1;
 }
+
+.cart {
+    color: var(--background);
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+}
+.cart p {
+    z-index: 20px;
+    font-size: 0.7rem;
+    margin-top: 1.5rem;
+}

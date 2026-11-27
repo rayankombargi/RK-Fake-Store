@@ -100,7 +100,7 @@ export default memo(function Search() {
                         className={styles.searchButton}
                     >
                         <Image
-                            src='search_light.svg'
+                            src='/search_light.svg'
                             height={16}
                             width={16}
                             alt="search"
@@ -118,7 +118,7 @@ export default memo(function Search() {
                         className={styles.clearButton}
                     >
                         <Image
-                            src='x_dark.svg'
+                            src='/x_dark.svg'
                             height={16}
                             width={16}
                             alt="search"

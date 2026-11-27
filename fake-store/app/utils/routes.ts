@@ -27,4 +27,5 @@ export const routes = {
     },
     product: (id: number) => `/products/${id}`,
     cart: '/cart',
+    checkout: '/checkout',
 };
