@@ -21,6 +21,7 @@ export interface CategoryInstance {
 export default memo(function Filter() {
     
     const router = useRouter();
+    const [menuOpen, setMenuOpen] = useState(false);
 
     const { sortOrder, itemsPerPage, setSortOrder, setItemsPerPage} = useProductFilters();
     const { minPrice, maxPrice, setMinPrice, setMaxPrice } = useProductFilters();
@@ -48,7 +49,16 @@ export default memo(function Filter() {
                 )
             }
             <div className={styles.filterContainer}>
-            <div className={styles.filterList}>
+            <button
+                type='button'
+                className={styles.filterToggle}
+                aria-expanded={menuOpen}
+                aria-controls='filter-list'
+                onClick={() => setMenuOpen((open) => !open)}
+            >
+                Filters <span className={`${styles.filterToggleArrow} ${menuOpen ? styles.filterToggleArrowOpen : ''}`}>&#9662;</span>
+            </button>
+            <div id='filter-list' className={`${styles.filterList} ${menuOpen ? styles.filterListOpen : ''}`}>
                 <label>Sort by:
                     <select className={styles.filterSelector} defaultValue={sortOrder} onChange={(e) => setSortOrder(e.target.value)}>
                         {

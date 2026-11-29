@@ -4,6 +4,7 @@ import styles from './Navbar.module.css'
 import { SITE_LINKS } from './site_links'
 import { useEffect, useState, useMemo, memo, Suspense, useRef } from 'react';
 import Link from 'next/link'
+import { usePathname } from 'next/navigation';
 import Image from 'next/image';
 import Search from './Search';
 import { useCart } from '../context/MainContext';
@@ -56,8 +57,33 @@ function AccountOptions() {
     );
 }
 
+function CartLink({count, className} : {count : number, className? : string}) {
+    return (
+        <div className={`${styles.cart} ${className ?? ''}`}>
+            <Link href={SITE_LINKS.cart.href} className={styles.cartIcon}>
+                <Image 
+                    src='/cart_light.svg'
+                    alt="Cart"
+                    width={32}
+                    height={32}
+                    className={styles.logo}                    
+                />   
+            </Link>
+            {count > 0 && (<p>{count}</p>)}
+        </div>
+    );
+}
+
 function Navbar() {
     const {cart} = useCart();
+    const [menuOpen, setMenuOpen] = useState(false);
+    const pathname = usePathname();
+
+    // Close the mobile menu whenever the route changes
+    useEffect(() => {
+        setMenuOpen(false);
+    }, [pathname]);
+
     const totalCartItems = useMemo(
         () => Object.values(cart).reduce((sum, qty) => sum + qty, 0),
         [cart]
@@ -76,7 +102,7 @@ function Navbar() {
                         />
 
                     </Link>
-                    <ul className='styles.links'>
+                    <ul className={styles.desktopLinks}>
                     <li key={SITE_LINKS.discover.href}>
                         <Link href={SITE_LINKS.discover.href} className={styles.link}>
                             {SITE_LINKS.discover.label}
@@ -84,24 +110,28 @@ function Navbar() {
                     </li>
                     </ul>
                 </div>
-                <Suspense>
-                    <Search/>
-                </Suspense>
-                <div className={styles.navRight}>
+                <div className={styles.searchWrap}>
+                    <Suspense>
+                        <Search/>
+                    </Suspense>
+                </div>
+                <CartLink count={totalCartItems} className={styles.mobileCart}/>
+                <button
+                    type='button'
+                    className={styles.burger}
+                    aria-label='Toggle menu'
+                    aria-expanded={menuOpen}
+                    aria-controls='nav-menu'
+                    onClick={() => setMenuOpen((open) => !open)}
+                >
+                    <span className={`${styles.burgerLine} ${menuOpen ? styles.burgerLineOpen : ''}`}></span>
+                </button>
+                <div id='nav-menu' className={`${styles.navRight} ${menuOpen ? styles.navRightOpen : ''}`}>
+                    <Link href={SITE_LINKS.discover.href} className={`${styles.link} ${styles.menuLink}`}>
+                        {SITE_LINKS.discover.label}
+                    </Link>
                     <AccountOptions/>
-                    <div className={styles.cart}>
-                        <Link href={SITE_LINKS.cart.href} className={styles.cartIcon}>
-                            <Image 
-                                src='/cart_light.svg'
-                                alt="Cart"
-                                width={32}
-                                height={32}
-                                className={styles.logo}                    
-                            />   
-                        </Link>
-                        {totalCartItems > 0 && (<p>{totalCartItems}</p>)}
-                    </div>
-
+                    <CartLink count={totalCartItems} className={styles.desktopCart}/>
                 </div>
             </nav>
         </header>

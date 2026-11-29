@@ -1,0 +1,106 @@
+.hero {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr;
+    align-items: center;
+    gap: 32px;
+    padding: 64px 56px;
+    border-radius: var(--button-radius);
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 85% 15%, rgba(255, 255, 255, 0.18), transparent 40%),
+        linear-gradient(135deg, var(--accent) 0%, #7c4dff 100%);
+    color: #ffffff;
+}
+
+.heroContent {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+    z-index: 1;
+}
+
+.title {
+    margin: 0;
+    font-size: clamp(2.2rem, 4.5vw, 3.8rem);
+    line-height: 1.08;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+}
+
+.highlight {
+    display: inline-block;
+    background: linear-gradient(90deg, #ffe29a, #ffffff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.subtitle {
+    margin: 0;
+    max-width: 480px;
+    font-size: 1.1rem;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 8px;
+}
+
+.primaryButton {
+    padding: 14px 28px;
+    border-radius: var(--button-radius);
+    font-weight: 700;
+    font-size: 1rem;
+    text-decoration: none;
+    background: #ffffff;
+    color: var(--accent);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+    transition: transform 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+}
+
+.primaryButton:hover {
+    background: #f0eaff;
+    transform: translateY(-2px);
+}
+
+.stats {
+    display: flex;
+    gap: 32px;
+    margin: 16px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.stat {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.stat strong {
+    font-size: 1.6rem;
+    font-weight: 800;
+}
+
+.stat span {
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.75);
+}
+
+@media (max-width: 960px) {
+    .hero {
+        padding: 40px 28px;
+    }
+}
+
+@media (max-width: 560px) {
+    .stats {
+        gap: 20px;
+    }
+}

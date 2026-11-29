@@ -31,22 +31,26 @@
         {
             "id": "men_clothing",
             "label": "Men's Clothing",
-            "value": "men's clothing"
+            "value": "men's clothing",
+            "tone": "men"
         },
         {
             "id": "women_clothing",
             "label": "Women's Clothing",
-            "value": "women's clothing"
+            "value": "women's clothing",
+            "tone": "women"
         },
         {
             "id": "jewelery",            
             "label": "Jewelery",
-            "value": "jewelery"            
+            "value": "jewelery",
+            "tone": "jewelery"
         },
         {
             "id": "electronics",
             "label": "Electronics",
-            "value": "electronics"  
+            "value": "electronics",
+            "tone": "electronics"
         }
     ]
 

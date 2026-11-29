@@ -15,6 +15,11 @@
 
 }
 
+.filterList label {
+    gap: 4px;
+    font-weight: 600;
+}
+
 .filterSelector {
     padding: 10px;
     min-width: 10rem;
@@ -27,3 +32,79 @@
 .searchResult {
     padding: 0 2.5%;
 }
+
+/* Toggle button is only visible on small screens */
+.filterToggle {
+    display: none;
+}
+
+@media (max-width: 700px) {
+    .filterContainer {
+        position: relative;
+        flex-direction: column;
+        align-items: stretch;
+        padding: 10px 16px;
+    }
+
+    .filterToggle {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+        padding: 12px 16px;
+        border: none;
+        border-radius: var(--card-radius);
+        background: var(--background);
+        box-shadow: 0 1px 3px rgb(0 0 0 / 0.3);
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+    }
+
+    .filterToggle:hover {
+        background: var(--background-hover);
+    }
+
+    .filterToggleArrow {
+        transition: transform 0.2s ease;
+    }
+
+    .filterToggleArrowOpen {
+        transform: rotate(180deg);
+    }
+
+    /* Dropdown panel: hidden until the toggle is opened */
+    .filterList {
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        justify-content: flex-start;
+        gap: 12px;
+        margin-top: 8px;
+        padding: 16px;
+        border-radius: var(--card-radius);
+        background: var(--background);
+        box-shadow: 0 4px 12px rgb(0 0 0 / 0.25);
+    }
+
+    .filterListOpen {
+        display: flex;
+    }
+
+    .filterList label {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        font-weight: 600;
+    }
+
+    .filterSelector {
+        margin: 0;
+        min-width: 0;
+        width: 100%;
+        box-sizing: border-box;
+        border: 1px solid #ccc;
+        box-shadow: none;
+    }
+}
+

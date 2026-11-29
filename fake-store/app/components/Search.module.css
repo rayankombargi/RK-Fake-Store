@@ -105,3 +105,39 @@
 .suggPrice {
 
 }
+
+/* Tablet + mobile: search takes all the space the burger menu frees up */
+@media (max-width: 700px) {
+    .Search {
+        flex: 1;
+        width: auto;
+        min-width: 0;
+    }
+
+    .searchSuggestions {
+        left: 8px;
+        right: 8px;
+        width: auto;
+        max-height: 50vh;
+    }
+}
+
+@media (max-width: 479px) {
+    .Search {
+        width: 100%;
+    }
+
+    /* Navbar is two rows tall here, so the list starts lower */
+    .searchSuggestions {
+        top: 100px;
+    }
+
+    .searchBar {
+        padding: 9px 8px;
+        font-size: 16px; /* prevents iOS zoom on focus */
+    }
+
+    .searchButton {
+        min-width: 2.5rem;
+    }
+}

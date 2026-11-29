@@ -1,0 +1,30 @@
+.perks {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+
+.perk {
+    padding: 24px;
+    border-radius: 16px;
+    background: #f6f4fd;
+    border: 1px solid #e7e0fb;
+}
+
+.perk h3 {
+    margin: 0 0 6px;
+    font-size: 1.05rem;
+    color: var(--accent);
+}
+
+.perk p {
+    margin: 0;
+    color: #555;
+    line-height: 1.5;
+}
+
+@media (max-width: 960px) {
+    .perks {
+        grid-template-columns: 1fr;
+    }
+}

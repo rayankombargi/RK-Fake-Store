@@ -32,7 +32,7 @@ function ProdListNav({currPage, setCurrPage, lastPage} : {currPage : number, set
             <button className={styles.navButton} onClick={prevPage}>
                 prev
             </button>
-            <label>
+            <label className={styles.pageLabel}>
                 {currPage} / {lastPage}
             </label>
             <button className={styles.navButton} onClick={nextPage}>

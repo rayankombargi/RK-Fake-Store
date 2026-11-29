@@ -1,5 +1,15 @@
+.page {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 24px 24px 64px;
+    display: flex;
+    flex-direction: column;
+    gap: 56px;
+}
 
-.text {
-    color: red;
-    padding: 25px;
+@media (max-width: 560px) {
+    .page {
+        padding: 16px 16px 48px;
+        gap: 40px;
+    }
 }

@@ -1,0 +1,83 @@
+.sectionHeader {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.sectionTitle {
+    /* margin: 0;
+    font-size: 1.6rem;
+    font-weight: 800; */
+}
+
+.sectionLink {
+    color: var(--accent);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.sectionLink:hover {
+    color: var(--accent-hover);
+    text-decoration: underline;
+}
+
+.categoryGrid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.categoryTile {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 160px;
+    padding: 20px;
+    border-radius: 16px;
+    color: #ffffff;
+    text-decoration: none;
+    overflow: hidden;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.categoryTile:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 28px rgba(0, 0, 0, 0.18);
+}
+
+.categoryLabel {
+    font-size: 1.15rem;
+    font-weight: 700;
+}
+
+.categoryArrow {
+    align-self: flex-end;
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.22);
+    transition: transform 0.2s ease;
+}
+
+.categoryTile:hover .categoryArrow {
+    transform: translateX(4px);
+}
+
+/* Tone classes: names match the "tone" field of each category in filtersData.json */
+.men { background: linear-gradient(135deg, #2b5876, #4e4376); }
+.women { background: linear-gradient(135deg, #c33764, #1d2671); }
+.jewelery { background: linear-gradient(135deg, #b8860b, #e6b422); }
+.electronics { background: linear-gradient(135deg, #0f9b8e, #1b6ca8); }
+
+@media (max-width: 960px) {
+    .categoryGrid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}

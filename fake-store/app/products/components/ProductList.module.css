@@ -39,7 +39,38 @@
     background: var(--accent-hover);
 }
 
+/* Keep "1 / 1" on a single line and never let flex squeeze it */
+.pageLabel {
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
 .empty {
     text-align: center;
     padding: 2rem;
+}
+
+@media (max-width: 479px) {
+    .productsContainer {
+        grid-template-columns: repeat(auto-fill, minmax(8rem, 1fr));
+        gap: 0.75rem;
+    }
+
+    .prodListNav {
+        padding: 12px 4px;
+        gap: 6px;
+        flex-wrap: wrap;
+    }
+
+    .navButton {
+        min-width: 0;
+        padding: 8px 10px;
+        font-size: 0.8rem;
+    }
+}
+
+@media (max-width: 280px) {
+    .productsContainer {
+        justify-content: center;
+    }
 }
