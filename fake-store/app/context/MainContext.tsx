@@ -1,28 +1,36 @@
 'use client';
 
-import { createContext, useContext, useEffect, useState, ReactNode } from "react";
+import { createContext, useContext, useEffect, useState, ReactNode, Dispatch, SetStateAction} from "react";
 import { Product, getProducts } from "../services/productService";
-
+import { User } from '../services/userService.ts'
 
 interface ProductsState {
     products: Product[];
     loading: boolean;
 }
 
-interface cartState {
+interface CartState {
     cart: Record<number, number>;
-    setCart: Function;    
+    setCart: Dispatch<SetStateAction<Record<number, number>>>;    
+    cartLoaded: boolean;
 }
 
-const ProductsContext = createContext<ProductsState | null>(null);
-const CartContext = createContext<cartState | null>(null);
+interface UserState {
+    user: User | null
+    setUser: Dispatch<SetStateAction<User | null>>
+}
 
+
+const ProductsContext = createContext<ProductsState | null>(null);
+const CartContext = createContext<CartState | null>(null);
+const UserContext = createContext<UserState | null>(null);
 
 export function MainProvider({ children }: { children: ReactNode }) {
     const [products, setProducts] = useState<Product[]>([]);
     const [loading, setLoading] = useState(true);
     const [cart, setCart]  = useState<Record<number, number>>({});
     const [cartLoaded, setCartLoaded] = useState(false)
+    const [user, setUser] = useState<User | null>(null)
 
     useEffect(() => {
         getProducts().then(setProducts).finally(() => setLoading(false));
@@ -40,17 +48,14 @@ export function MainProvider({ children }: { children: ReactNode }) {
         setCartLoaded(true);
     }, [])
 
-    useEffect(() => {
-        if (!cartLoaded) return;
-        try {
-            localStorage.setItem("cart", JSON.stringify(cart));
-        } catch{}
-    }, [cart, cartLoaded])
+
 
     return (
         <ProductsContext.Provider value={{ products, loading }}>
-        <CartContext.Provider value={{cart, setCart}}>
+        <CartContext.Provider value={{cart, setCart, cartLoaded}}>
+        <UserContext.Provider value={{user, setUser}}>
             {children}
+        </UserContext.Provider>
         </CartContext.Provider>
         </ProductsContext.Provider>
     );
@@ -65,6 +70,12 @@ export function useProducts() {
 export function useCart() {
     const context = useContext(CartContext);
     if (!context) throw new Error('useCart must be used inside MainProvider');
+    return context;
+}
+
+export function useUser() {
+    const context = useContext(UserContext);
+    if (!context) throw new Error('useUser must be used inside MainProvider');
     return context;
 }
 

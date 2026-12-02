@@ -3,6 +3,40 @@
     flex-direction: column;
 }
 
+/* 3 columns: Back to Cart on the left, title centered, empty right column keeps the title truly centered */
+.checkoutTop {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 0 1rem;
+}
+
+.checkoutTop > :first-child {
+    justify-self: start;
+}
+
 .checkoutTitle {
+    grid-column: 2;
     text-align: center;
+}
+
+/* Mobile: one column, title on top and the Back to Cart button underneath it
+   (the button comes first in the markup, so the title is moved up with grid-row) */
+@media (max-width: 479px) {
+    .checkoutTop {
+        grid-template-columns: 1fr;
+        row-gap: 4px;
+    }
+
+    .checkoutTitle {
+        grid-column: 1;
+        grid-row: 1;
+        margin: 8px 0 0;
+    }
+
+    .checkoutTop > :first-child {
+        grid-row: 2;
+    }
 }

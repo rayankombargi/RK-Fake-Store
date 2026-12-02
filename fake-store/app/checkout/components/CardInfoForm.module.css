@@ -1,0 +1,240 @@
+.cardInfoForm {
+    --error: #d93025;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    flex: 1 1 28rem;
+    max-width: 40rem;
+    padding: 10px;
+}
+
+.cardInfoForm form {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 24px;
+    gap: 20px;
+    background: var(--background);
+    color: var(--foreground);
+    border-radius: var(--button-radius);
+    box-shadow: 0 1px 3px rgb(0 0 0 / 0.3);
+}
+
+/* One group of related fields: Cardholder, Billing, Credit Card */
+.formDetailsContainer {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--background-hover);
+}
+
+.formDetailsContainer p {
+    margin: 0;
+    padding-left: 10px;
+    border-left: 4px solid var(--accent);
+    font-size: 1.05rem;
+    font-weight: 700;
+}
+
+.inLineDetails {
+    display: flex;
+    flex-direction: row;
+    align-items: start;
+    justify-content: flex-start;
+    gap: 12px;
+}
+
+.formInputDetail {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    justify-content: flex-start;
+    gap: 6px;
+    width: 100%;
+    min-width: 0;
+}
+
+.formInputDetail label {
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+/* Mandatory symbol: shown after the label of any field that contains a required input */
+.formInputDetail:has(:required) label::after {
+    content: ' *';
+    color: var(--error);
+    font-weight: 700;
+}
+
+.formInputDetail input,
+.formInputDetail select {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px 12px;
+    border: 1px solid var(--background-hover);
+    border-radius: var(--card-radius);
+    background: var(--background);
+    color: var(--foreground);
+    font-size: 1rem;
+    font-family: inherit;
+    transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.formInputDetail input::placeholder {
+    color: var(--background-hover);
+}
+
+.formInputDetail input:hover,
+.formInputDetail select:hover {
+    border-color: var(--accent);
+}
+
+.formInputDetail input:focus,
+.formInputDetail select:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgb(82 30 214 / 0.2);
+}
+
+/* ---------- Delivery method: radio inputs styled as buttons ---------- */
+
+.deliveryOptions {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.deliveryOption {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    flex: 1 1 9rem;
+    padding: 14px 12px;
+    text-align: center;
+    border: 2px solid var(--background-hover);
+    border-radius: var(--button-radius);
+    background: var(--background);
+    color: var(--foreground);
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s, color 0.15s, transform 0.15s;
+}
+
+.deliveryOption:hover {
+    border-color: var(--accent);
+    transform: translateY(-1px);
+}
+
+/* The radio itself is hidden but stays in the DOM, so keyboard and screen readers still work */
+.deliveryOption input {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+    margin: 0;
+    pointer-events: none;
+}
+
+/* Chosen option: filled accent button */
+.deliveryOption:has(input:checked) {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--background);
+}
+
+.deliveryOption:has(input:checked):hover {
+    background: var(--accent-hover);
+    border-color: var(--accent-hover);
+}
+
+.deliveryOption:has(input:focus-visible) {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+.deliveryInfo {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+.deliveryLabel {
+    font-size: 0.95rem;
+    font-weight: 700;
+}
+
+.deliveryDescription {
+    font-size: 0.8rem;
+    opacity: 0.75;
+}
+
+.deliveryCost {
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+/* Error state: only after the user has interacted with the field (or tried to submit),
+   so untouched empty fields don't start out red. Placed after hover/focus so it wins. */
+.formInputDetail input:user-invalid,
+.formInputDetail select:user-invalid {
+    border-color: var(--error);
+    box-shadow: 0 0 0 3px rgb(217 48 37 / 0.15);
+}
+
+.PayButton {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: var(--button-radius);
+    background: var(--accent);
+    color: var(--background);
+    font-size: 1.05rem;
+    font-weight: 700;
+    box-shadow: 0 1px 3px rgb(0 0 0 / 0.3);
+    transition: background 0.15s, transform 0.15s;
+}
+
+.PayButton:hover {
+    background: var(--accent-hover);
+    cursor: pointer;
+    transform: translateY(-1px);
+}
+
+.PayButton:active {
+    transform: translateY(0);
+}
+
+/* Stack side-by-side fields on narrow screens, keep expiry + CVV paired */
+/* Columns are stacked here: fill the row up to the cap, same as .cartItemsReview */
+@media (max-width: 950px) {
+    .cardInfoForm {
+        box-sizing: border-box;
+        width: 100%;
+        flex: 0 0 auto;
+    }
+}
+
+@media (max-width: 700px) {
+    .cardInfoForm form {
+        padding: 16px;
+    }
+}
+
+@media (max-width: 479px) {
+    .inLineDetails {
+        flex-wrap: wrap;
+    }
+
+    .inLineDetails .formInputDetail {
+        flex: 1 1 8rem;
+    }
+}

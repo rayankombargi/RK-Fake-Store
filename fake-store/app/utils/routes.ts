@@ -13,6 +13,8 @@ export function toCategory(value?: string | null): string | undefined {
 
 export const routes = {
     home: '/',
+    login: '/login',
+    register: '/register',
     products: '/products',
     search: (search?: string) =>
         search ? `/products?search=${encodeURIComponent(search)}` : '/products',
@@ -28,4 +30,5 @@ export const routes = {
     product: (id: number) => `/products/${id}`,
     cart: '/cart',
     checkout: '/checkout',
+    successOrder: () => '/checkout/success' 
 };

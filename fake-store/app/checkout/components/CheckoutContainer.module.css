@@ -1,0 +1,23 @@
+.checkoutContainer {
+    display: flex;
+    flex-wrap: wrap;
+    flex-direction: row;
+    align-items: start;
+    justify-content: center;
+    gap: 5px;
+}
+
+@media (max-width: 950px) {
+    .checkoutContainer {
+        align-items: center;
+        flex-direction: column-reverse;
+    }
+}
+
+.empty, .loading {
+    text-align: center;
+    padding: 2rem;
+    margin: 0;
+    opacity: 0.6;
+    font-weight: 600;
+}

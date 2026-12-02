@@ -1,6 +1,7 @@
 'use client';
 
-import { createContext, useContext, useState, ReactNode } from "react";
+import { createContext, useContext, useState, ReactNode, Dispatch } from "react";
+import { SetStateAction } from "react";
 
 export interface FiltersState {
     sortOrder: string,
@@ -9,8 +10,8 @@ export interface FiltersState {
     itemsPerPage: number,
     setSortOrder: Function,
     setItemsPerPage: Function,
-    setMinPrice: Function,
-    setMaxPrice: Function
+    setMinPrice: Dispatch<SetStateAction<number | null>>,
+    setMaxPrice: Dispatch<SetStateAction<number | null>>
 }
 
 const FiltersContext = createContext<FiltersState | null>(null);

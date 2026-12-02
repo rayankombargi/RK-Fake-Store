@@ -1,0 +1,35 @@
+/* Quiet text-style button so it doesn't compete with "Pay Now" */
+.CartButton {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 12px;
+    border: none;
+    border-radius: var(--button-radius);
+    background: transparent;
+    color: var(--accent);
+    font-size: 0.95rem;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s;
+}
+
+.CartButton::before {
+    content: '\2190';
+    transition: transform 0.15s;
+}
+
+.CartButton:hover {
+    background: var(--background-hover);
+    color: var(--accent-hover);
+}
+
+.CartButton:hover::before {
+    transform: translateX(-3px);
+}
+
+.CartButton:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}

@@ -6,18 +6,19 @@ import { getProductsFromCart, Product } from '@/app/services/productService';
 
 interface CartDetailsState {
   cartItems : Product[];
-  totalBill : number;
+  subTotalBill : number;
   loadingCartDetails: boolean;
 }
 
 const CartDetailsContext = createContext<CartDetailsState | null>(null);
 
 export default function CartDetailsProvider({children} : {children : ReactNode}) {
-    const { cart } = useCart();
+    const { cart, cartLoaded } = useCart();
     const [cartItems, setCartItems] = useState<Product[]>([]);
     const [loadingCartDetails, setLoadingCartDetails] = useState<boolean>(true);
 
     useEffect(() => {
+        if (!cartLoaded) return;
         let cancelled = false;
         const loadCartItems = async () => {
             try {
@@ -42,15 +43,15 @@ export default function CartDetailsProvider({children} : {children : ReactNode})
         return () => {
             cancelled = true;
         };
-    }, [cart]);
+    }, [cart, cartLoaded]);
 
-    const totalBill = useMemo(
+    const subTotalBill = useMemo(
         () => cartItems.reduce((sum, p) => sum + p.price * (cart[p.id] ?? 0), 0),
         [cartItems, cart]
     );
 
     return (
-        <CartDetailsContext.Provider value={{cartItems, totalBill, loadingCartDetails}}>
+        <CartDetailsContext.Provider value={{cartItems, subTotalBill, loadingCartDetails}}>
         {children}
         </CartDetailsContext.Provider>
     )

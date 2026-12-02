@@ -1,0 +1,157 @@
+
+.LoginForm {
+    --error: #d93025;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    flex: 1 1 28rem;
+    max-width: 40rem;
+    padding: 10px; 
+}
+
+.LoginForm form {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 24px;
+    gap: 20px;
+    background: var(--background);
+    color: var(--foreground);
+    border-radius: var(--button-radius);
+    box-shadow: 0 1px 3px rgb(0 0 0 / 0.3);
+}
+
+.formDetailsContainer {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--background-hover);
+}
+
+.formDetailsContainer p {
+    margin: 0;
+    padding-left: 10px;
+    border-left: 4px solid var(--accent);
+    font-size: 1.05rem;
+    font-weight: 700;
+}
+
+.inLineDetails {
+    display: flex;
+    flex-direction: row;
+    align-items: start;
+    justify-content: flex-start;
+    gap: 12px;
+}
+
+.formInputDetail {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    justify-content: flex-start;
+    gap: 6px;
+    width: 100%;
+    min-width: 0;
+}
+
+.formInputD
+
+/* Mandatory symbol: shown after the label of any field that contains a required input */
+.formInputDetail:has(:required) label::after {
+    content: ' *';
+    color: var(--error);
+    font-weight: 700;
+}
+
+.formInputDetail input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px 12px;
+    border: 1px solid var(--background-hover);
+    border-radius: var(--card-radius);
+    background: var(--background);
+    color: var(--foreground);
+    font-size: 1rem;
+    font-family: inherit;
+    transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.formInputDetail input:hover {
+    border-color: var(--accent);
+}
+
+.formInputDetail input:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgb(82 30 214 / 0.2);
+}
+
+/* Error state: only after the user has interacted with the field (or tried to submit).
+   Placed after hover/focus so it wins. */
+.formInputDetail input:user-invalid {
+    border-color: var(--error);
+    box-shadow: 0 0 0 3px rgb(217 48 37 / 0.15);
+}
+
+.LoginButton {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: var(--button-radius);
+    background: var(--accent);
+    color: var(--background);
+    font-size: 1.05rem;
+    font-weight: 700;
+    box-shadow: 0 1px 3px rgb(0 0 0 / 0.3);
+    transition: background 0.15s, transform 0.15s;
+}
+
+.LoginButton:hover {
+    background: var(--accent-hover);
+    cursor: pointer;
+    transform: translateY(-1px);
+}
+
+.LoginButton:active {
+    transform: translateY(0);
+}
+
+.registerPrompt {
+    text-align: center;
+    font-size: 0.9rem;
+}
+
+.registerLink {
+    color: var(--accent);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.registerLink:hover {
+    color: var(--accent-hover);
+    text-decoration: underline;
+}
+
+/* This form has a single section, so no divider line under it */
+.formDetailsContainer:last-child {
+    padding-bottom: 0;
+    border-bottom: none;
+}
+
+
+/* Mandatory symbol: shown after the label of any field tha
+/* Login error message, shown above the button when the login fails */
+.loginError {
+    padding: 10px 12px;
+    border: 1px solid var(--error);
+    border-radius: var(--card-radius);
+    background: rgb(217 48 37 / 0.08);
+    color: var(--error);
+    font-size: 0.9rem;
+    font-weight: 600;
+}

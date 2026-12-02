@@ -7,10 +7,11 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation';
 import Image from 'next/image';
 import Search from './Search';
-import { useCart } from '../context/MainContext';
+import { useCart, useUser } from '../context/MainContext';
 
 function AccountOptions() {
-    const user = null;
+    
+    const {user, setUser} = useUser();
     const [profileOptions, setProfileOptions] = useState(false);
 
     useEffect(() => {
