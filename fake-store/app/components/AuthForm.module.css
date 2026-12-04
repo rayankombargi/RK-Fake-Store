@@ -1,16 +1,18 @@
 
-.LoginForm {
+.AuthForm {
     --error: #d93025;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: flex-start;
-    flex: 1 1 28rem;
+    width: 100%;
+    max-width: 28rem;
+    box-sizing: border-box;
     max-width: 40rem;
     padding: 10px; 
 }
 
-.LoginForm form {
+.AuthForm form {
     display: flex;
     flex-direction: column;
     align-items: stretch;
@@ -59,7 +61,10 @@
     min-width: 0;
 }
 
-.formInputD
+.formInputDetail label {
+    font-size: 0.85rem;
+    font-weight: 600;
+}
 
 /* Mandatory symbol: shown after the label of any field that contains a required input */
 .formInputDetail:has(:required) label::after {
@@ -98,7 +103,7 @@
     box-shadow: 0 0 0 3px rgb(217 48 37 / 0.15);
 }
 
-.LoginButton {
+.AuthButton {
     width: 100%;
     padding: 14px;
     border: none;
@@ -111,28 +116,28 @@
     transition: background 0.15s, transform 0.15s;
 }
 
-.LoginButton:hover {
+.AuthButton:hover {
     background: var(--accent-hover);
     cursor: pointer;
     transform: translateY(-1px);
 }
 
-.LoginButton:active {
+.AuthButton:active {
     transform: translateY(0);
 }
 
-.registerPrompt {
+.authPrompt {
     text-align: center;
     font-size: 0.9rem;
 }
 
-.registerLink {
+.authLink {
     color: var(--accent);
     font-weight: 600;
     text-decoration: none;
 }
 
-.registerLink:hover {
+.authLink:hover {
     color: var(--accent-hover);
     text-decoration: underline;
 }
@@ -145,8 +150,8 @@
 
 
 /* Mandatory symbol: shown after the label of any field tha
-/* Login error message, shown above the button when the login fails */
-.loginError {
+/* Error message shown above the button when the form fails */
+.authError {
     padding: 10px 12px;
     border: 1px solid var(--error);
     border-radius: var(--card-radius);

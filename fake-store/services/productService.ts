@@ -1,4 +1,5 @@
 import axios from "axios";
+import { apiUrl } from "@/lib/api";
 
 export interface Product {
     id: number;

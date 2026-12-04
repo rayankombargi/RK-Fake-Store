@@ -3,7 +3,7 @@ import styles from './productContainer.module.css'
 import { memo, useState } from "react";
 import { useProduct } from '@/app/context/productContext';
 import { useCart } from '@/app/context/MainContext';
-import { Product } from '@/app/services/productService';
+import { Product } from '@/services/productService';
 import { useRouter } from 'next/navigation';
 import { routes, toCategory } from '@/app/utils/routes';
 

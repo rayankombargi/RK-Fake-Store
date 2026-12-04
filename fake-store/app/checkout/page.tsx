@@ -1,5 +1,5 @@
 import styles from './checkout.module.css'
-import { Product } from '../services/productService'
+import { Product } from '../../services/productService'
 import CartDetailsProvider from '../context/cartContext'
 import { Suspense } from 'react'
 import BackToCart from './components/BackToCart'

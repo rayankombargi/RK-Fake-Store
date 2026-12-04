@@ -2,7 +2,7 @@
 
 import { useEffect } from 'react';
 import styles from './CheckoutReview.module.css'
-import { Order, createOrder } from '@/app/services/orderService';
+import { Order, createOrder } from '@/services/orderService';
 import { useCart } from '@/app/context/MainContext';
 import { useCheckout } from '@/app/context/checkoutContext';
 import type { FormInformation } from '@/app/context/checkoutContext';

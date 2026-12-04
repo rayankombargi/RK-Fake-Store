@@ -1,15 +1,16 @@
 'use client';
 import Link from 'next/link';
-import styles from './LoginForm.module.css'
+import styles from '@/app/components/AuthForm.module.css'
 import { SITE_LINKS } from '@/app/components/site_links';
-import { login } from '@/app/services/userService.ts';
+import { login } from '@/services/userService';
+import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { routes } from '@/app/utils/routes';
-import { useState } from 'react';
+import { useUser } from '@/app/context/MainContext';
 
 export default function LoginForm() {
-
     const router = useRouter();
+    const {setCurrentUser} = useUser();
     const [loginError, setLoginError] = useState<string | null>(null);
     const handleSubmit = async (e : any) => {
         e.preventDefault();
@@ -17,21 +18,22 @@ export default function LoginForm() {
         const username = String(formData.get('username'));
         const password = String(formData.get('password'));
         try {
-            const token = await login({ username, password });
-            if (token) {
-                setLoginError(null);
-                router.push(routes.products);
+            const loginAttempt = await login({ username, password });
+            if (loginAttempt?.error) {
+                setLoginError(loginAttempt.error);
             } else {
-                throw new Error("Incorrect username or password.");
+                setLoginError(null);
+                setCurrentUser(loginAttempt.user ?? null);
+                router.push('/products');
             }
         } catch(error) {
-            setLoginError("Incorrect username or password.");
+            setLoginError("Error Logging in: " + error);
             console.error("Error Logging in: ", error);
         }
     }
 
     return (
-        <div className={styles.LoginForm}>
+        <div className={styles.AuthForm}>
             <form onSubmit={handleSubmit}>
                 <div className={styles.formDetailsContainer}>
                     <p>Login</p>
@@ -47,15 +49,15 @@ export default function LoginForm() {
                     </div>
                     {
                         loginError && (
-                            <div className={styles.loginError} role='alert'>
+                            <div className={styles.authError} role='alert'>
                                 {loginError}
                             </div>
                         )
                     }
-                    <button type='submit' className={styles.LoginButton}>Login</button>
-                    <div className={styles.registerPrompt}>
+                    <button type='submit' className={styles.AuthButton}>Login</button>
+                    <div className={styles.authPrompt}>
                         Don&apos;t have an account?{' '}
-                        <Link href={SITE_LINKS.register.href} className={styles.registerLink}>
+                        <Link href={SITE_LINKS.register.href} className={styles.authLink}>
                             {SITE_LINKS.register.label}
                         </Link>
                     </div>

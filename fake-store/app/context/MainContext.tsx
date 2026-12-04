@@ -1,8 +1,9 @@
 'use client';
 
 import { createContext, useContext, useEffect, useState, ReactNode, Dispatch, SetStateAction} from "react";
-import { Product, getProducts } from "../services/productService";
-import { User } from '../services/userService.ts'
+import { Product, getProducts } from "../../services/productService";
+import { UserSession } from '../../services/userService'
+import {fetchCurrentUser} from '@/services/userService'
 
 interface ProductsState {
     products: Product[];
@@ -16,8 +17,8 @@ interface CartState {
 }
 
 interface UserState {
-    user: User | null
-    setUser: Dispatch<SetStateAction<User | null>>
+    currentUser: UserSession | null
+    setCurrentUser: Dispatch<SetStateAction<UserSession | null>>
 }
 
 
@@ -30,7 +31,7 @@ export function MainProvider({ children }: { children: ReactNode }) {
     const [loading, setLoading] = useState(true);
     const [cart, setCart]  = useState<Record<number, number>>({});
     const [cartLoaded, setCartLoaded] = useState(false)
-    const [user, setUser] = useState<User | null>(null)
+    const [currentUser, setCurrentUser] = useState<UserSession | null>(null)
 
     useEffect(() => {
         getProducts().then(setProducts).finally(() => setLoading(false));
@@ -48,12 +49,20 @@ export function MainProvider({ children }: { children: ReactNode }) {
         setCartLoaded(true);
     }, [])
 
+    useEffect(() => {
+        const loadCurrentUser = async () => {
+            setCurrentUser(await fetchCurrentUser());
+        };
+        void loadCurrentUser();
+        console.log(currentUser?.username);
+    }, [])
+
 
 
     return (
         <ProductsContext.Provider value={{ products, loading }}>
         <CartContext.Provider value={{cart, setCart, cartLoaded}}>
-        <UserContext.Provider value={{user, setUser}}>
+        <UserContext.Provider value={{currentUser, setCurrentUser}}>
             {children}
         </UserContext.Provider>
         </CartContext.Provider>

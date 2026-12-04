@@ -2,7 +2,7 @@
 
 import { createContext, useContext, useState, ReactNode, useEffect, useMemo } from "react";
 import { useCart } from '@/app/context/MainContext';
-import { getProductsFromCart, Product } from '@/app/services/productService';
+import { getProductsFromCart, Product } from '@/services/productService';
 
 interface CartDetailsState {
   cartItems : Product[];

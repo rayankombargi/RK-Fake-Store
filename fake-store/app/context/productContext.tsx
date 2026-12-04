@@ -1,7 +1,7 @@
 'use client';
 
 import { createContext, useContext, useState, ReactNode, useEffect } from "react";
-import {Product, getSingleProduct } from "../services/productService";
+import {Product, getSingleProduct } from "../../services/productService";
 interface ProductState {
     product: Product | null;
     loading: boolean;

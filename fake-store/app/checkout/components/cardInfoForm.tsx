@@ -2,7 +2,7 @@
 
 import styles from './CardInfoForm.module.css'
 import { useState } from 'react';
-import { Order, createOrder } from '@/app/services/orderService';
+import { Order, createOrder } from '@/services/orderService';
 import { useCart } from '@/app/context/MainContext';
 import { useCartDetails } from '@/app/context/cartContext';
 import { useCheckout } from '@/app/context/checkoutContext';

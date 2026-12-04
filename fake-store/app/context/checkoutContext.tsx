@@ -3,7 +3,7 @@
 import { createContext, useContext, useState, ReactNode, Dispatch, SetStateAction } from 'react';
 import { useRouter } from 'next/navigation';
 import { routes } from '@/app/utils/routes';
-import { Order } from '@/app/services/orderService';
+import { Order } from '@/services/orderService';
 
 import cardTypesData from '@/app/data/cardTypesData.json'
 

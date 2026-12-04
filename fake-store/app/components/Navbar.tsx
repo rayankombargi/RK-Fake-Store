@@ -4,15 +4,18 @@ import styles from './Navbar.module.css'
 import { SITE_LINKS } from './site_links'
 import { useEffect, useState, useMemo, memo, Suspense, useRef } from 'react';
 import Link from 'next/link'
-import { usePathname } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
+import { routes } from '../utils/routes';
 import Image from 'next/image';
 import Search from './Search';
 import { useCart, useUser } from '../context/MainContext';
+import { logout } from '@/services/userService';
 
 function AccountOptions() {
     
-    const {user, setUser} = useUser();
+    const {currentUser, setCurrentUser} = useUser();
     const [profileOptions, setProfileOptions] = useState(false);
+    const router = useRouter();
 
     useEffect(() => {
         console.log("Render Navbar");
@@ -23,6 +26,9 @@ function AccountOptions() {
         setProfileOptions(!profileOptions);
     }   
     const hideProfOptions = (e : MouseEvent) => {
+        if (profOptionsRef.current && e.composedPath().includes(profOptionsRef.current)) {
+            return;
+        }
         setProfileOptions(false);
     } 
     const profOptionsRef = useRef<HTMLDivElement | null>(null);
@@ -33,19 +39,26 @@ function AccountOptions() {
         }
     },[])
 
+    const toggleLogout = () => {
+        logout();
+        setCurrentUser(null);
+        setProfileOptions(false);
+        router.push(routes.home)
+    }
+
     return (
         <div className={styles.accountOptions}>
             <button className={styles.loginButton} onClick={toggleProfileOptions}>
-                {user ? 'Profile' : 'Hello, Sign in'}
+                {currentUser ? currentUser.username  : 'Hello, Sign in'}
             </button>
 
             { profileOptions && 
-                (user ? (
-                    <div className={styles.accountOptionsPanel}>
-
+                (currentUser ? (
+                    <div ref={profOptionsRef} className={styles.accountOptionsPanel}>
+                        <p className={styles.link} onClick={toggleLogout}>Logout</p>
                     </div>
                 ) : (
-                    <div className={styles.accountOptionsPanel}>
+                    <div ref={profOptionsRef} className={styles.accountOptionsPanel}>
                         <Link href={SITE_LINKS.login.href} className={styles.link}>
                             {SITE_LINKS.login.label}
                         </Link>
