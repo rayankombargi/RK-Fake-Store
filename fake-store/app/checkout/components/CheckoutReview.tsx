@@ -3,6 +3,7 @@
 import { useEffect } from 'react';
 import styles from './CheckoutReview.module.css'
 import { Order, createOrder } from '@/services/orderService';
+import { useUser } from '@/app/context/MainContext';
 import { useCart } from '@/app/context/MainContext';
 import { useCheckout } from '@/app/context/checkoutContext';
 import type { FormInformation } from '@/app/context/checkoutContext';
@@ -10,6 +11,7 @@ import type { FormInformation } from '@/app/context/checkoutContext';
 
 export default function CheckoutReview() {
     const { setCart } = useCart();
+    const { currentUser } = useUser();
     const {order, formInfo, cardTypes, setLoadPaymentProcess, setReviewConfirm, triggerPaymentSuccess} = useCheckout();
     const onCancel = () => {
         setReviewConfirm(false);
@@ -29,15 +31,14 @@ export default function CheckoutReview() {
         }
     }, [onCancel]);
 
-    const triggerConfirm = () => {
+    const triggerConfirm = async () => {
         try {
             if (order && formInfo) {
                 setLoadPaymentProcess(true)
-                const response = createOrder(order);
+                const response = await createOrder(order);
+                setLoadPaymentProcess(false)
                 if (response) {
-                    localStorage.setItem(`${response.orderId}`, JSON.stringify(order));
                     setCart({});
-                    setLoadPaymentProcess(false)
                     triggerPaymentSuccess(response);
                 }
             }
@@ -48,7 +49,7 @@ export default function CheckoutReview() {
 
     if (!order) return null;
 
-    const cardLabel = cardTypes.find((type) => type.id === order.payment.brand)?.label ?? order.payment.brand;
+    const cardLabel = cardTypes.find((type) => type.id === order.paymentBrand)?.label ?? order.paymentBrand;
 
     return (
         <div className={styles.overlay} role='dialog' aria-modal='true' aria-labelledby='review-title'
@@ -64,27 +65,27 @@ export default function CheckoutReview() {
                     <div className={styles.infoGrid}>
                         <section className={styles.section}>
                             <h3 className={styles.sectionTitle}>Customer</h3>
-                            <p>{order.customer.firstName} {order.customer.lastName}</p>
-                            <p>{order.customer.email}</p>
-                            <p>{order.customer.phone}</p>
+                            <p>{order.customerFirstName} {order.customerLastName}</p>
+                            <p>{order.customerEmail}</p>
+                            <p>{order.customerPhone}</p>
                         </section>
 
                         <section className={styles.section}>
                             <h3 className={styles.sectionTitle}>Billing Address</h3>
-                            <p>{order.billing.street}</p>
-                            <p>{order.billing.city}, {order.billing.state}</p>
-                            <p>{order.billing.zip}</p>
+                            <p>{order.billingStreet}</p>
+                            <p>{order.billingCity}, {order.billingState}</p>
+                            <p>{order.billingZip}</p>
                         </section>
 
                         <section className={styles.section}>
                             <h3 className={styles.sectionTitle}>Payment</h3>
                             <p>{cardLabel}</p>
-                            <p className={styles.cardNumber}>&bull;&bull;&bull;&bull; {order.payment.last4}</p>
+                            <p className={styles.cardNumber}>&bull;&bull;&bull;&bull; {order.paymentLast4}</p>
                         </section>
                     </div>
                     <section  className={styles.section}>
                         <h3 className={styles.sectionTitle}>Delivery Method</h3>
-                        <p>{order.delivery_method}</p>
+                        <p>{order.deliveryMethod}</p>
                         {(order.total - order.subtotal === 0) ? (<p>FREE</p>) : (<p>${(order.total - order.subtotal)}</p>)}
 
                     </section>
@@ -92,7 +93,7 @@ export default function CheckoutReview() {
                         <h3 className={styles.sectionTitle}>Items</h3>
                         <ul className={styles.itemList}>
                             {order.items.map((item) => (
-                                <li className={styles.itemRow} key={item.id}>
+                                <li className={styles.itemRow} key={item.productId}>
                                     <span className={styles.itemTitle}>{item.title}</span>
                                     <span className={styles.itemQuantity}>x{item.quantity}</span>
                                     <span className={styles.itemTotal}>${(item.price * item.quantity).toFixed(2)}</span>

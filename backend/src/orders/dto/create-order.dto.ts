@@ -6,6 +6,8 @@ import {
     IsEmail,
     IsInt,
     IsNotEmpty,
+    IsNumber,
+    IsOptional,
     IsPositive,
     IsString,
     Matches,
@@ -70,6 +72,10 @@ export class OrderItemInputDto {
 //  - id, date, status: set by the server
 // @IsDefined() is needed next to @ValidateNested(): without it, a missing object passes validation
 export class CreateOrderDto {
+
+    @IsNumber() @IsOptional()
+    userId : number;
+
     @IsDefined() @ValidateNested() @Type(() => OrderCustomerDto)
     customer: OrderCustomerDto;
 

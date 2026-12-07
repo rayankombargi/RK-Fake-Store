@@ -2,8 +2,9 @@
 
 import styles from './CardInfoForm.module.css'
 import { useState } from 'react';
-import { Order, createOrder } from '@/services/orderService';
+import { NewOrder } from '@/services/orderService';
 import { useCart } from '@/app/context/MainContext';
+import { useUser } from '@/app/context/MainContext';
 import { useCartDetails } from '@/app/context/cartContext';
 import { useCheckout } from '@/app/context/checkoutContext';
 import type { FormInformation } from '@/app/context/checkoutContext';
@@ -17,7 +18,7 @@ export default function CardInfoForm() {
     
     const {cart } = useCart();
     const {cartItems, subTotalBill} = useCartDetails();
-
+    const {currentUser} = useUser();
 
     function handleSubmit(e : any) {
         e.preventDefault();
@@ -57,20 +58,24 @@ export default function CardInfoForm() {
             }
 
 
-            const order : Order = {
-                id: '',
-                date: new Date().toISOString(),
-                customer: { firstName: cardDetails.first_name, lastName: cardDetails.last_name,
-                            email: cardDetails.email, phone: cardDetails.phone_number },
-                billing:  { street: cardDetails.street_address, city: cardDetails.city,
-                            state: cardDetails.state_province, zip: cardDetails.zip_code },
-                payment:  { brand: cardDetails.card_type, last4: cardDetails.card_number.slice(-4) },
-                items: cartItems.map((p) => ({ id: p.id, title: p.title, price: p.price, quantity: cart[p.id] })),
-                subtotal: subTotalBill, 
+            const order : NewOrder = {
+                userId: currentUser?.sub || null,
+                customerFirstName: cardDetails.first_name,
+                customerLastName: cardDetails.last_name,
+                customerEmail: cardDetails.email,
+                customerPhone: cardDetails.phone_number,
+                billingStreet: cardDetails.street_address,
+                billingCity: cardDetails.city,
+                billingState: cardDetails.state_province,
+                billingZip: cardDetails.zip_code,
+                paymentBrand: cardDetails.card_type,
+                paymentLast4: cardDetails.card_number.slice(-4),
+                items: cartItems.map((p) => ({ id: 0, orderId: '', productId: p.id, title: p.title, price: p.price, quantity: cart[p.id] })),
+                subtotal: subTotalBill,
+                deliveryCost: deliveryMethod?.cost ?? 0,
                 total: total,
-                delivery_method_id: deliveryMethod?.id || "pickup",
-                delivery_method: deliveryMethod?.label || "Store Pickup",
-                status: "pending",       
+                deliveryMethodId: deliveryMethod?.id || "pickup",
+                deliveryMethod: deliveryMethod?.label || "Store Pickup",
             }
             setOrder(order);
             setFormInfo(cardDetails);

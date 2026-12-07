@@ -1,5 +1,5 @@
-import { BadRequestException, Injectable, Inject, NotFoundException } from '@nestjs/common';
-import { eq, inArray } from 'drizzle-orm';
+import { BadRequestException, Injectable, Inject, NotFoundException, ConflictException } from '@nestjs/common';
+import { eq, gte, inArray, and, sql } from 'drizzle-orm';
 import { order, orderItem, product } from '../database/schema';
 import { CreateOrderDto } from './dto/create-order.dto';
 
@@ -48,7 +48,10 @@ export class OrdersService {
         const [found] = await this.db.select(publicOrdersColumns).from(order).where(eq(order.id, orderId));
         return found;
     }
-    async createOrder(dto: CreateOrderDto, userId: number | null = null) {
+    async createOrder(dto: CreateOrderDto) {
+
+        
+
         // 1. The delivery method is looked up on the server: the client only sends its id
         const delivery = DELIVERY_OPTIONS[dto.deliveryMethodId];
         if (!delivery) {
@@ -81,9 +84,19 @@ export class OrdersService {
 
         // 6. Order + its items are saved together: if one insert fails, nothing is saved
         await this.db.transaction(async (tx) => {
+            for (const p of products) {
+                const quantity = quantities.get(p.id)!;
+                const [result] = await tx.update(product)
+                    .set({ stockQuantity: sql`${product.stockQuantity} - ${quantity}` })
+                    .where(and(eq(product.id, p.id), gte(product.stockQuantity, quantity)));
+
+                if (result.affectedRows === 0) {
+                    throw new ConflictException(`Not enough stock for "${p.title}"`);
+                }
+            }
             await tx.insert(order).values({
                 id,
-                userId,
+                userId: dto.userId || null,
                 customerFirstName: dto.customer.firstName,
                 customerLastName: dto.customer.lastName,
                 customerEmail: dto.customer.email,

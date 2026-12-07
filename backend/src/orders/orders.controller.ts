@@ -1,4 +1,4 @@
-import { Controller, Body, Get, Post, Delete, Param } from '@nestjs/common';
+import { Controller, Body, Get, Post, Delete, Param, ParseIntPipe } from '@nestjs/common';
 import { OrdersService } from './orders.service';
 import { CreateOrderDto} from './dto/create-order.dto';
 
@@ -16,10 +16,11 @@ export class OrdersController {
         return this.orderServices.getSingleOrder(orderId);
     }
 
-    @Post()
+    @Post('customer')
     createOrder(@Body() dto: CreateOrderDto) {
         return this.orderServices.createOrder(dto);
     }
+
     @Delete()
     deleteOrder(orderId: string) {
         return this.orderServices.deleteOrder(orderId);

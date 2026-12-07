@@ -3,7 +3,7 @@
 import { createContext, useContext, useState, ReactNode, Dispatch, SetStateAction } from 'react';
 import { useRouter } from 'next/navigation';
 import { routes } from '@/app/utils/routes';
-import { Order } from '@/services/orderService';
+import { NewOrder } from '@/services/orderService';
 
 import cardTypesData from '@/app/data/cardTypesData.json'
 
@@ -49,8 +49,8 @@ export interface CheckoutState {
     reviewConfirm: boolean,
     setReviewConfirm: Dispatch<SetStateAction<boolean>>,
 
-    order: Order | null,
-    setOrder: Dispatch<SetStateAction<Order | null>>,
+    order: NewOrder | null,
+    setOrder: Dispatch<SetStateAction<NewOrder | null>>,
     formInfo: FormInformation | null,
     setFormInfo: Dispatch<SetStateAction<FormInformation | null>>,
 
@@ -59,7 +59,7 @@ export interface CheckoutState {
     deliveryMethodId: string,
     setDeliveryMethodId: Dispatch<SetStateAction<string>>,
 
-    triggerPaymentSuccess: (response : any) => void,
+    triggerPaymentSuccess: (orderId : string) => void,
 }
 
 const CheckoutContext = createContext<CheckoutState | null>(null);
@@ -70,14 +70,14 @@ export default function CheckoutProvider({children} : {children : ReactNode}) {
     const [loadPaymentProcess, setLoadPaymentProcess] = useState<boolean>(false);
     const [reviewConfirm, setReviewConfirm] = useState<boolean>(false);
 
-    const [order, setOrder] = useState<Order | null>(null);
+    const [order, setOrder] = useState<NewOrder | null>(null);
     const [formInfo, setFormInfo] = useState<FormInformation | null>(null);
 
     const { cardTypes, deliveryOptions } = cardTypesData;
     const [deliveryMethodId, setDeliveryMethodId] = useState<string>(deliveryOptions[0].id);
 
-    const triggerPaymentSuccess = (response : any) => {
-        router.push(routes.successOrder());
+    const triggerPaymentSuccess = (orderId : string) => {
+        router.push(routes.successOrder(orderId));
     }
 
     return (
