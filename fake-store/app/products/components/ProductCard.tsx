@@ -6,6 +6,8 @@ import { Product } from '@/services/productService';
 import { truncate, useCart } from '@/app/context/MainContext';
 import { useRouter } from 'next/navigation';
 import { routes } from '@/app/utils/routes';
+import { isInStock } from '@/services/productService';
+
 
 export default memo(function ProductCard({product} : {product : Product}) {
     const router = useRouter();
@@ -19,10 +21,12 @@ export default memo(function ProductCard({product} : {product : Product}) {
         router.push(routes.product(key));
     }
 
-    const {setCart} = useCart();
+    const {cart, setCart} = useCart();
     const triggerAddToCart = (id : number) => {
-        setCart((cart: Record<number, number>) => ({...cart, [id]: (cart[id] ?? 0) + 1}));
+        if (isInStock(product))
+            setCart((cart: Record<number, number>) => ({...cart, [id]: Math.min((cart[id] ?? 0) + 1, product.stockQuantity)}));
     }
+
 
     const maxTitleLen =  65;
     
@@ -42,8 +46,9 @@ export default memo(function ProductCard({product} : {product : Product}) {
                 <button className={styles.cartButton}
                     onClick={() => triggerAddToCart(product.id)}
                     ref={cartButtonRef}
+                    disabled={!isInStock(product)}
                 >
-                    Add To Cart
+                    {isInStock(product) ? (<>Add To Cart</>) : (<>Out Of Stock</>)}
                 </button>
             </div>
 

@@ -1,9 +1,9 @@
-import filterData from '@/app/data/filtersData.json'
+import {getCategories} from '@/services/categoryService'
 
-const validCategories = new Set(
-    filterData.categories
-    .map((c) => c.value)
-    .filter((v) => v !== 'all')
+const validCategories = new Set (
+    (await getCategories())
+        ?.map((c) => c.value)
+        .filter((v) => v !== 'all') ?? []
 )
 
 export function toCategory(value?: string | null): string | undefined {

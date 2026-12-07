@@ -1,6 +1,5 @@
 import { IsInt, IsNotEmpty, IsNumber, IsOptional, IsPositive, IsString, Max, MaxLength, Min } from 'class-validator';
 
-// rating and ratingCount are not here: they are calculated from reviews, not set by the client
 export class CreateProductDto {
     @IsString() @IsNotEmpty() @MaxLength(255)
     title: string;
@@ -14,6 +13,13 @@ export class CreateProductDto {
 
     @IsInt() @IsPositive()
     categoryId: number;
+
+    // decimal(2,1), the table allows 1.0 to 5.0
+    @IsOptional() @IsNumber({ maxDecimalPlaces: 1 }) @Min(1) @Max(5)
+    rating?: number;
+
+    @IsOptional() @IsInt() @Min(0)
+    ratingCount?: number;
 
     @IsOptional() @IsInt() @Min(0)
     stockQuantity?: number;

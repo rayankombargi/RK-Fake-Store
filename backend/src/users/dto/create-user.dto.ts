@@ -7,7 +7,6 @@ export class CreateUserDto {
     @IsString() @IsNotEmpty() @MaxLength(255)
     lastName: string;
 
-    // the column is varchar(20)
     @IsString() @Length(3, 20)
     @Matches(/^[a-zA-Z0-9_]+$/, { message: 'username can only contain letters, numbers and underscores' })
     username: string;

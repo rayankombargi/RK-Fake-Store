@@ -16,6 +16,7 @@ import { OrderItemsModule } from './order-items/order-items.module';
 import { OrderItemsController } from './order-items/order-items.controller';
 import { OrderItemsService } from './order-items/order-items.service';
 import { AuthModule } from './auth/auth.module';
+import { CategoryModule } from './category/category.module';
 
 
 @Module({
@@ -26,7 +27,7 @@ import { AuthModule } from './auth/auth.module';
     DatabaseModule, 
     UsersModule, 
     ProductsModule, 
-    OrdersModule, OrderItemsModule, AuthModule
+    OrdersModule, OrderItemsModule, AuthModule, CategoryModule
   ],
   controllers: [AppController, UsersController, ProductsController, OrdersController, OrderItemsController],
   providers: [AppService, UsersService, ProductsService, OrdersService, OrderItemsService],

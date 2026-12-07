@@ -23,7 +23,7 @@ export class AuthService {
         if (!username) {
         throw new BadRequestException('Provide an email or a username');
         }
-        const user = username ? await this.usersService.getUserByUsername(username) : undefined;
+        const user = username ? await this.usersService.getCredentialsByUsername(username) : undefined;
 
         const hash = user?.password ?? '$2b$10$invalidinvalidinvalidinvalidinvalidinvalidinvalidinvali';
         const ok = await bcrypt.compare(password, hash);

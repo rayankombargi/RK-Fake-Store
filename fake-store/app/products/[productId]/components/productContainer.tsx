@@ -1,34 +1,64 @@
 'use client';
 import styles from './productContainer.module.css'
-import { memo, useState } from "react";
+import { memo, useEffect, useState } from "react";
 import { useProduct } from '@/app/context/productContext';
 import { useCart } from '@/app/context/MainContext';
 import { Product } from '@/services/productService';
+import { Category, getCategory } from '@/services/categoryService';
 import { useRouter } from 'next/navigation';
 import { routes, toCategory } from '@/app/utils/routes';
+import { isInStock } from '@/services/productService';
 
 export default memo(function ProductContainer() {
     const {product, loading} = useProduct();
-    const {setCart} = useCart();
+    const {cart, setCart} = useCart();
     const router = useRouter();
     const [cartQuantity, setCartQuantity]= useState<number>(1);
+    const [category, setCategory] = useState<Category | null>(null);
+
+    useEffect(() => {
+        let cancelled = false;
+
+        if (!product) {
+            setCategory(null);
+            return;
+        }
+
+        Promise.resolve(getCategory(product.categoryId)).then((value) => {
+            if (!cancelled) setCategory(value);
+        });
+
+        return () => {
+            console.log(category, product)
+            cancelled = true;
+        };
+    }, [product]);
+
+    useEffect(() => {
+        if (!product) {
+            return;
+        }
+        setCartQuantity(Math.min(cart[product.id] ?? 1, product.stockQuantity));
+    }, [product])
 
     const directToCategory = (cat : string) => {
         router.push(routes.productsFilter(toCategory(cat),null));
     }
     const triggerAddToCart = (id : number) => {
-        setCart((cart: Record<number, number>) => ({ ...cart, [id]: (cart[id] ?? 0) + cartQuantity }))
+        if (product && isInStock(product))
+            setCart((cart: Record<number, number>) => ({ ...cart, [id]: Math.min((cart[id] ?? 0) + cartQuantity, product.stockQuantity) }))
     }
-    const validateCartQuantity = (e : number) => {
-        const quantity = Math.max(e, 1);
-        setCartQuantity(quantity);
+    const validateCartQuantity = (value : number) => {
+        if (!product || !isInStock(product)) return;
+        const quantity = Math.trunc(value) || 1;   // whole numbers only; NaN becomes 1
+        setCartQuantity(Math.min(Math.max(quantity, 1), product.stockQuantity));
     }
     const decreaseQuantity = () => {
         const newQuantity = cartQuantity - 1;
         validateCartQuantity(newQuantity);
     }
     const increaseQuantity = () => {
-        const newQuantity = cartQuantity + 1;
+        const newQuantity = product ? Math.min(cartQuantity + 1, product?.stockQuantity) : cartQuantity + 1;
         validateCartQuantity(newQuantity);       
     }
 
@@ -60,32 +90,61 @@ export default memo(function ProductContainer() {
             </div>
 
             <div className={styles.details}>
-                <span className={styles.category} onClick={() => directToCategory(product.category)}>{product.category}</span>
+                {
+                    category && (
+                        <span className={styles.category} onClick={() => directToCategory(category.value)}>{category.label}</span>
+
+                    )
+                }
                 <h1 className={styles.title}>{product.title}</h1>
                 <p className={styles.price}>${product.price.toFixed(2)}</p>
 
                 <h2 className={styles.descriptionHeading}>Description</h2>
                 <p className={styles.description}>{product.description}</p>
+                {
+                    product && (
+                        product.stockQuantity > 0 ? (
+                        <>
+                            <h2 className={styles.descriptionHeading}>Available Stock: {product.stockQuantity}</h2>
+                        </>
+                        ) :
+                        (
+                        <>
+                            <h2 className={styles.outOfStockHeading}>Out Of Stock</h2>
+                        </>                             
+                        )
+                    )
+                }
+                {
+                    isInStock(product) && (
+                        <>
+                            <h2 className={styles.descriptionHeading}>Quantity</h2>
+                            <div className={styles.quantity}>
+                                <button type="button" onClick={decreaseQuantity} className={styles.quantityIncreaseDecrease} aria-label="Decrease quantity" disabled={!isInStock(product)}>
+                                    -
+                                </button>
+                                <input
+                                    className={styles.quantityInput}
+                                    value={cartQuantity}
+                                    onChange={(e) => validateCartQuantity(Number(e.target.value))}
+                                    type="number"
+                                    min={1}
+                                    max={product.stockQuantity}
+                                    aria-label="Quantity"
+                                    aria-disabled={!isInStock(product)}
+                                />
+                                <button type="button" onClick={increaseQuantity} className={styles.quantityIncreaseDecrease} aria-label="Increase quantity"  
+                                disabled={!isInStock(product) && cart[product.id] >= product.stockQuantity}>
+                                    +
+                                </button>
+                            </div>
+                        </>
+                    )
+                }
 
-                <h2 className={styles.descriptionHeading}>Quantity</h2>
-                <div className={styles.quantity}>
-                    <button type="button" onClick={decreaseQuantity} className={styles.quantityIncreaseDecrease} aria-label="Decrease quantity">
-                        -
-                    </button>
-                    <input
-                        className={styles.quantityInput}
-                        value={cartQuantity}
-                        onChange={(e) => validateCartQuantity(Number(e.target.value))}
-                        type="number"
-                        min={1}
-                        aria-label="Quantity"
-                    />
-                    <button type="button" onClick={increaseQuantity} className={styles.quantityIncreaseDecrease} aria-label="Increase quantity">
-                        +
-                    </button>
-                </div>
                 <button type="button" className={styles.addToCart}
                     onClick={() => triggerAddToCart(product.id)}
+                    disabled={!isInStock(product)}
                 >
                     Add to cart
                 </button>

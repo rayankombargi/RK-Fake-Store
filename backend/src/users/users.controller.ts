@@ -1,4 +1,4 @@
-import { Controller, Body, Param, Get, Put, Post, Delete, ParseIntPipe } from '@nestjs/common';
+import { Controller, Body, Param, Get, Put, Post, Delete, ParseIntPipe, HttpCode } from '@nestjs/common';
 import { CreateUserDto } from './dto/create-user.dto';
 import { UpdateUserDto } from './dto/update-user.dto';
 import { UsersService } from './users.service';
@@ -6,6 +6,11 @@ import { UsersService } from './users.service';
 @Controller('users')
 export class UsersController {
     constructor(private readonly usersService : UsersService) {}
+
+    @Post()
+    createUser(@Body() dto: CreateUserDto) {
+        return this.usersService.createUser(dto);
+    } 
 
     @Get()
     getUsers() {
@@ -17,27 +22,20 @@ export class UsersController {
         return this.usersService.getUserById(id);
     }
 
-    @Get()
-    getUserByUsername(username : string) {
+    @Get('username/:username')
+    getUserByUsername(@Param("username") username : string) {
         return this.usersService.getUserByUsername(username);
     }
 
-    @Get()
-    getUserByMail(mail : string) {
-        return this.usersService.getUserByMail(mail);
-    }
 
-    @Post()
-    createUser(@Body() dto: CreateUserDto) {
-        return this.usersService.createUser(dto);
-    } 
     @Put(':id')
-    updateUser(@Body() @Param('id', ParseIntPipe) id : number, dto: UpdateUserDto) {
+    updateUser(@Param('id', ParseIntPipe) id : number, @Body() dto: UpdateUserDto) {
         return this.usersService.updateUser(id, dto);
     }
 
     @Delete(':id')
-    deleteUser(@Param('id',ParseIntPipe) id : number) {
-        return this.usersService.deleteUser(id);
+    @HttpCode(204)
+    async deleteUser(@Param('id',ParseIntPipe) id : number) {
+        return await this.usersService.deleteUser(id);
     }
 }

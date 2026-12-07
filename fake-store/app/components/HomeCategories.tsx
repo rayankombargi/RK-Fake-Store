@@ -1,17 +1,11 @@
 import Link from "next/link";
 import styles from './HomeCategories.module.css';
-import filtersData from '@/app/data/filtersData.json';
 import { routes } from '@/app/utils/routes';
+import { getHomeCategories } from "@/services/categoryService";
 
-type Category = {
-  id: string;
-  label: string;
-  value: string;
-  tone?: string;
-};
 
-// Categories without a tone (e.g. "All") are not shown as tiles.
-const categories = (filtersData.categories as Category[]).filter((category) => category.tone);
+
+const categories = (await getHomeCategories())?.filter((category) => category.tone) ?? [];
 
 export default function HomeCategories() {
   return (
@@ -24,7 +18,7 @@ export default function HomeCategories() {
       </div>
 
       <ul className={styles.categoryGrid}>
-        {categories.map((category) => (
+        {categories?.map((category) => (
           <li key={category.id}>
             <Link
               href={routes.productsFilter(category.value)}

@@ -7,6 +7,9 @@ import {fetchCurrentUser} from '@/services/userService'
 
 interface ProductsState {
     products: Product[];
+    setProducts: Dispatch<SetStateAction<Product[]>>
+    productsSearch: Product[];
+    setProductsSearch: Dispatch<SetStateAction<Product[]>>;
     loading: boolean;
 }
 
@@ -28,14 +31,13 @@ const UserContext = createContext<UserState | null>(null);
 
 export function MainProvider({ children }: { children: ReactNode }) {
     const [products, setProducts] = useState<Product[]>([]);
+    const [productsSearch, setProductsSearch] = useState<Product[]>([]);
     const [loading, setLoading] = useState(true);
     const [cart, setCart]  = useState<Record<number, number>>({});
     const [cartLoaded, setCartLoaded] = useState(false)
     const [currentUser, setCurrentUser] = useState<UserSession | null>(null)
 
-    useEffect(() => {
-        getProducts().then(setProducts).finally(() => setLoading(false));
-    }, []);
+
     useEffect(() => {
         try {
             const raw : string | null = localStorage.getItem('cart');
@@ -50,6 +52,11 @@ export function MainProvider({ children }: { children: ReactNode }) {
     }, [])
 
     useEffect(() => {
+        if (!cartLoaded) return;   // don't overwrite the saved cart before it's loaded
+        localStorage.setItem('cart', JSON.stringify(cart));
+    }, [cart, cartLoaded]);
+
+    useEffect(() => {
         const loadCurrentUser = async () => {
             setCurrentUser(await fetchCurrentUser());
         };
@@ -60,7 +67,7 @@ export function MainProvider({ children }: { children: ReactNode }) {
 
 
     return (
-        <ProductsContext.Provider value={{ products, loading }}>
+        <ProductsContext.Provider value={{ products, setProducts, loading, productsSearch, setProductsSearch }}>
         <CartContext.Provider value={{cart, setCart, cartLoaded}}>
         <UserContext.Provider value={{currentUser, setCurrentUser}}>
             {children}

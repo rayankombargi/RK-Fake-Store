@@ -8,6 +8,8 @@ import { useProductFilters } from '../../context/productsContext';
 import { useSearchParams } from 'next/navigation';
 import ProductCardEmpty from './ProductCardEmpty';
 import { toCategory } from '@/app/utils/routes';
+import { getCategory } from '@/services/categoryService';
+import { getFilteredProducts } from '@/services/productService';
 
 function ProdListNav({currPage, setCurrPage, lastPage} : {currPage : number, setCurrPage : Function, lastPage : number}) {
     
@@ -46,65 +48,50 @@ function ProdListNav({currPage, setCurrPage, lastPage} : {currPage : number, set
 }
     
 export default memo(function ProductList() {
-    const {products, loading} = useProducts();
+    const {products, setProducts} = useProducts();
+    const [loading, setLoading] = useState(true);   // true only until the first response arrives
     const {sortOrder, itemsPerPage, minPrice, maxPrice} = useProductFilters();
     const searchParams = useSearchParams();
-    const searchQuery = searchParams.get("search");
     const categoryParam = searchParams.get("category");
     const category = toCategory(String(categoryParam)) ?? 'all'
 
-    const filtered = useMemo(() => {
-        let list = [...products];
+    const [total, setTotal] = useState(0);
+    const lastPage = Math.max(1, Math.ceil(total/itemsPerPage));
 
-        if (category != 'all') {
-            list = list.filter(p => p.category === category);
-        }
-        if (searchQuery && searchQuery != "") {
-            list = list.filter(p => p.title.toLowerCase().includes(searchQuery.toString().toLowerCase()) || p.description.toLowerCase().includes(searchQuery.toString().toLowerCase()))
-        }
-
-        if (sortOrder === 'most_expensive') {
-            list.sort((a, b) => b.price - a.price);
-        }
-        if (sortOrder === 'least_expensive') {
-            list.sort((a, b) => a.price - b.price);
-        }
-        if (sortOrder === 'alphabetical_ascending') {
-            list.sort((a, b) => a.title.localeCompare(b.title));
-        }
-        if (sortOrder === 'alphabetical_descending') {
-            list.sort((a, b) => b.title.localeCompare(a.title));
-        }
-
-  
-        if (minPrice || maxPrice) {
-            minPrice && (
-                list = list.filter(p => p.price >= minPrice)
-            )
-            maxPrice && (
-                list = list.filter(p => p.price <= maxPrice)
-            )
-        }
-        return list;
-    }, [products, sortOrder, category, searchQuery, minPrice, maxPrice])
-
-    const lastPage = useMemo(() => {
-        return Math.max(1, Math.ceil(filtered.length/itemsPerPage));
-    }, [filtered, itemsPerPage]);
     const [currPage, setCurrPage] = useState(Math.min(1,lastPage));
 
-    const visible = useMemo(() => {
-        let nextPage = Math.min(currPage,lastPage);
-        let list = [...filtered];
-        list = list.slice((currPage - 1) * itemsPerPage, (nextPage) * itemsPerPage);
-        return list;
-    }, [filtered, currPage, lastPage, itemsPerPage])
-
+    const [prevKey, setPrevKey] = useState<string | null>();
 
     useEffect(() => {
+        const filterKey = `${sortOrder}|${category}|${itemsPerPage}|${minPrice}|${maxPrice}`;
+        setPrevKey(filterKey);
+        if (filterKey !== prevKey) {
+            setPrevKey(filterKey);
+            setCurrPage(1);
+        }    
+    }, [])
+
+    useEffect(() => {
+        let ignore = false;
         console.log("Filters in ProductList: ", sortOrder, category, itemsPerPage, minPrice, maxPrice);
-        setCurrPage(1);
-    }, [sortOrder, category, itemsPerPage, minPrice, maxPrice, setCurrPage])
+        getFilteredProducts({
+            sortOrder: sortOrder, 
+            cat: category === 'all' ? undefined : category,
+            currentPage: currPage, 
+            itemsPerPage: itemsPerPage, 
+            minPrice: minPrice ?? undefined, 
+            maxPrice: maxPrice ?? undefined,
+        })
+        .then((result) => {if (!ignore) {
+            setProducts(result.items);
+            setTotal(result.total);
+            setLoading(false);
+        }})
+
+        return () => {
+            ignore = true;
+        };
+    }, [sortOrder, category, itemsPerPage, minPrice, maxPrice, currPage, setProducts])
 
     if (loading) {
         // return (
@@ -123,11 +110,11 @@ export default memo(function ProductList() {
     return (
         <div className={styles.productList}>
             {
-                visible.length > 0 ? (
+                products.length > 0 ? (
                     <>
                     <ProdListNav currPage={currPage} setCurrPage={setCurrPage} lastPage={lastPage}/>
                     <div className={styles.productsContainer}>
-                        {visible.map((prod) => (
+                        {products.map((prod) => (
                             <ProductCard product={prod} key={prod.id}/>
                             ))
                         }

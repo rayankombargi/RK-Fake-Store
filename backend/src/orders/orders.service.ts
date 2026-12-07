@@ -5,7 +5,7 @@ import { CreateOrderDto } from './dto/create-order.dto';
 
 import {DRIZZLE, type Database} from '../database/database.module'
 
-export const publicColumns = {
+export const publicOrdersColumns = {
     id: order.id,
     userId: order.userId,
     date: order.date,
@@ -42,10 +42,10 @@ const DELIVERY_OPTIONS: Record<string, { label: string; cost: number }> = {
 export class OrdersService {
     constructor(@Inject(DRIZZLE) private readonly db: Database){}
     getOrders()  {
-        return this.db.select(publicColumns).from(order);
+        return this.db.select(publicOrdersColumns).from(order);
     }
     async getSingleOrder(orderId : string) {
-        const [found] = await this.db.select(publicColumns).from(order).where(eq(order.id, orderId));
+        const [found] = await this.db.select(publicOrdersColumns).from(order).where(eq(order.id, orderId));
         return found;
     }
     async createOrder(dto: CreateOrderDto, userId: number | null = null) {

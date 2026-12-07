@@ -24,10 +24,10 @@ export default function CartContainer() {
         })
     }
 
-    const increaseItemQuantity = (id : number) => {
+    const increaseItemQuantity =  (id : number, stockQuantity : number) => {
         setCart((cart: Record<number, number>) => {
             const next = {...cart};
-            const quantity = (next[id] ?? 0) + 1;
+            const quantity = Math.min(stockQuantity, (next[id] ?? 0) + 1);
 
             next[id] = quantity
             return next;
@@ -44,23 +44,27 @@ export default function CartContainer() {
             return next;
         })
     }
-    const validateItemQuantity = (e: number, id: number) => {
-        if (e >= 1) {
+    const validateItemQuantity = (e: number, id: number, stockQuantity : number) => {
+        if (e >= 1 && Number.isInteger(e)) {
             setCart((cart: Record<number,number>) => {
                 const next = {...cart};
-                next[id] = e;
+                next[id] = Math.min(e, stockQuantity);
                 return next;
             })
         }
     }
 
     const directToProduct = (id : number, e : MouseEvent<HTMLDivElement>) => {
-        if ((quantityRef.current) && e.nativeEvent.composedPath().includes(quantityRef.current)) {
-            return;
-        }
-
+        if ((e.target as HTMLElement).closest('button, input')) return;
         router.push(routes.product(id));
     }
+
+    useEffect(() => {
+        const overCarted = cartItems.filter((prod) => prod.stockQuantity < cart[prod.id])
+        overCarted.forEach((prod) => validateItemQuantity(cart[prod.id], prod.id, prod.stockQuantity))
+        const soldOut = cartItems.filter((prod) => prod.stockQuantity <= 0);
+        soldOut.forEach((prod) => triggerRemoveFromCart(prod.id));
+    }, [cartItems]);
 
     if (loadingCartDetails) {
         return (
@@ -70,14 +74,16 @@ export default function CartContainer() {
         )
     }
 
+
     return (
         <div className={styles.cartContainer}>
         {
             cartItems.length > 0 ? (
                 <>
                 <div className={styles.cartItemList}>
-                    {cartItems.map((prod, index) => (
-                        <div className={styles.cartItemRow} key={index} onClick={(e) => directToProduct(prod.id, e)}>
+                    {cartItems.map((prod) => (
+                        prod.stockQuantity > 0 && cart[prod.id] ? (
+                        <div className={styles.cartItemRow} key={prod.id} onClick={(e) => directToProduct(prod.id, e)}>
                             <img
                                 src={prod.image}
                                 height={38}
@@ -86,7 +92,10 @@ export default function CartContainer() {
                                 className={styles.itemIcon}
                             />
                             <p className={styles.cartItemTitle}>{truncate(prod.title,maxItemTitleLength)}</p>
-                            <p>${prod.price * cart[prod.id]}</p>
+                            <p>${(prod.price * (cart[prod.id] ?? 0)).toFixed(2)}</p>
+                            {
+                                
+                            }
                             <div ref={quantityRef} className={styles.quantity}>
                                 <button type="button" onClick={() => decreaseItemQuantity(prod.id)} className={styles.quantityIncreaseDecrease} aria-label="Decrease quantity">
                                     -
@@ -94,18 +103,21 @@ export default function CartContainer() {
                                 <input
                                     className={styles.quantityInput}
                                     value={cart[prod.id]}
-                                    onChange={(e) => validateItemQuantity(Number(e.target.value), prod.id)}
+                                    onChange={(e) => validateItemQuantity(Number(e.target.value), prod.id, prod.stockQuantity)}
                                     type="number"
                                     min={1}
+                                    max={prod.stockQuantity}
                                     aria-label="Quantity"
                                 />
-                                <button type="button" onClick={() => increaseItemQuantity(prod.id)} className={styles.quantityIncreaseDecrease} aria-label="Increase quantity">
+                                <button type="button" onClick={() => increaseItemQuantity(prod.id, prod.stockQuantity)} className={styles.quantityIncreaseDecrease} aria-label="Increase quantity"
+                                    disabled={cart[prod.id] >= prod.stockQuantity}    
+                                >
                                     +
                                 </button>
                             </div>
 
                             <button type="button" className={styles.removeButton} aria-label={`Remove ${prod.title} from cart`} 
-                                onClick={(e) => triggerRemoveFromCart(prod.id)}
+                                onClick={() => triggerRemoveFromCart(prod.id)}
                             >
                                 <Image className={styles.removeIcon}
                                     src='/x_light.svg'
@@ -115,6 +127,7 @@ export default function CartContainer() {
                                 />
                             </button>
                         </div>
+                        ) : null
                     ))}
                 </div>
                 <ProceedToCheckoutSection subTotalBill={subTotalBill}/>

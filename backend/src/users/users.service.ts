@@ -1,4 +1,4 @@
-import { Injectable, Inject, ConflictException } from '@nestjs/common';
+import { Injectable, Inject, ConflictException, NotFoundException } from '@nestjs/common';
 import bcrypt from 'bcryptjs';
 import { eq } from 'drizzle-orm';
 import { CreateUserDto } from './dto/create-user.dto';
@@ -6,13 +6,12 @@ import { UpdateUserDto } from './dto/update-user.dto';
 import {user} from '../database/schema'
 import {DRIZZLE, type Database} from '../database/database.module'
  
-const publicColumns = {
+const publicUsersColumns = {
     id: user.id,
     username: user.username,
     firstName: user.firstName,
     lastName: user.lastName,
     email: user.email,
-    password: user.password,
 }
 
 @Injectable()
@@ -20,21 +19,27 @@ export class UsersService {
     constructor(@Inject(DRIZZLE) private readonly db: Database) {}
 
     getUsers() {
-        return this.db.select(publicColumns).from(user);
+        return this.db.select(publicUsersColumns).from(user);
     }
 
     async getUserById(id : number) {
-        const [found] = await this.db.select(publicColumns).from(user).where(eq(user.id, id));
+        const [found] = await this.db.select(publicUsersColumns).from(user).where(eq(user.id, id));
+        if (!found) throw new NotFoundException('User not found');
         return found; 
     }
 
     async getUserByUsername(username: string) {
-        const [found] = await this.db.select(publicColumns).from(user).where(eq(user.username, username));
+        const [found] = await this.db.select(publicUsersColumns).from(user).where(eq(user.username, username));
+        if (!found) throw new NotFoundException('User not found');
         return found;      
     }
-    async getUserByMail(mail: string) {
-        const [found] = await this.db.select(publicColumns).from(user).where(eq(user.email, mail));
-        return found; 
+
+    async getCredentialsByUsername(username: string) {
+        const [found] = await this.db
+            .select({ ...publicUsersColumns, password: user.password })
+            .from(user)
+            .where(eq(user.username, username));
+        return found;
     }
 
     async createUser(dto: CreateUserDto) {

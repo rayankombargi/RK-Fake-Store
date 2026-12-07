@@ -6,6 +6,8 @@
   --accent: #521ed6;
   --accent-hover: #3f15a9;
   --background-hover: #d3d3d3;
+  --disabled-button: #b9aede;
+  --out-of-stock-heading: #ff0000;
 
   --button-radius: 10px;
   --card-radius: 7px

@@ -10,13 +10,12 @@ export const user = mysqlTable('users', {
   password: varchar('password', {length:70}).notNull()      // store a hash (bcrypt is 60 chars), never the plain password
 });
 
-// Mirrors the "categories" in fake-store/app/data/filtersData.json (without "all", which is only a UI filter).
-// A table instead of an enum: adding a category is an INSERT, not a schema migration.
+
 export const category = mysqlTable('categories', {
     id: int().autoincrement().primaryKey(),
     value: varchar('value', {length: 50}).notNull().unique(),   // e.g. "men's clothing", used in the URL filter
     label: varchar('label', {length: 50}).notNull(),            // e.g. "Men's Clothing"
-    tone: varchar('tone', {length: 30}),                        // CSS tone name used by the home page tiles
+    tone: varchar('tone', {length: 30}),   
 });
 
 export const product = mysqlTable('products', {

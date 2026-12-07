@@ -3,16 +3,12 @@
 import styles from './Filters.module.css'
 import { memo, useEffect, useState } from 'react';
 import filtersContent from '../../data/filtersData.json'
+import {Category, getCategories, getCategory} from '@/services/categoryService'
 import {routes, toCategory} from '@/app/utils/routes'
 import { useProductFilters } from '../../context/productsContext';
 import { useSearchParams, useRouter } from 'next/navigation';
 
 export interface sortByInstance {
-    id: string,
-    label: string,
-    value: string
-}
-export interface CategoryInstance {
     id: string,
     label: string,
     value: string
@@ -23,9 +19,9 @@ export default memo(function Filter() {
     const router = useRouter();
     const [menuOpen, setMenuOpen] = useState(false);
 
-    const { sortOrder, itemsPerPage, setSortOrder, setItemsPerPage} = useProductFilters();
+    const { sortOrder, itemsPerPage, setSortOrder, setItemsPerPage, categories, setCategories} = useProductFilters();
     const { minPrice, maxPrice, setMinPrice, setMaxPrice } = useProductFilters();
-    const { sortBys, categories } : {sortBys : sortByInstance[], categories : CategoryInstance[] } = filtersContent;
+    const { sortBys } : {sortBys : sortByInstance[]} = filtersContent;
 
     const searchParams = useSearchParams();
     const searchQuery = searchParams.get("search"); 
@@ -71,9 +67,10 @@ export default memo(function Filter() {
 
                 <label>Category: 
                     <select className={styles.filterSelector} defaultValue={category} onChange={(e) => triggerFilterReload(e.target.value)}>
+                        <option value={'all'}>All</option>  
                         {
-                            categories.map((cat) => (
-                            <option value={cat.value} key={cat.id}>{cat.label}</option>  
+                            categories?.map((cat) => (
+                                <option value={cat.value} key={cat.id}>{cat.label}</option>  
                             ))
                         }
                     </select>

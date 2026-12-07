@@ -6,18 +6,12 @@ import { memo, useMemo, useState, useEffect, useRef } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation';
 import { routes, toCategory } from '@/app/utils/routes';
 import { useProducts } from '../context/MainContext';
+import { getFilteredProductSearchResults } from '@/services/productService';
 import { truncate } from '../context/MainContext';
-
+import {} from '@/services/productService'
 
 export function SearchSuggestions({searchQuery, showSuggestions, setShowSuggestions} : {searchQuery : string, showSuggestions : boolean, setShowSuggestions : Function}) {
-    const {products} = useProducts();
-    const maxSuggNum = 10;
-    const filtered = useMemo(() => {
-        let list = [...products];
-        list = list.filter((p) => p.title.toLowerCase().includes(searchQuery.toLowerCase()));
-        list = list.slice(0,(maxSuggNum || list.length));
-        return list;
-    }, [products, searchQuery])
+    const {productsSearch, setProductsSearch} = useProducts();
     const maxTitleLen = 35;
     
     const suggsRef = useRef<HTMLDivElement | null>(null);
@@ -33,6 +27,11 @@ export function SearchSuggestions({searchQuery, showSuggestions, setShowSuggesti
         }
     },[])
 
+    useEffect(() => {
+        getFilteredProductSearchResults(searchQuery).then(setProductsSearch)
+        console.log(productsSearch)
+    }, [searchQuery])
+
     const router = useRouter();
     const navToProduct = (key : number) => {
         router.push(routes.product(key));
@@ -40,10 +39,10 @@ export function SearchSuggestions({searchQuery, showSuggestions, setShowSuggesti
     return (
         <>
         {
-            (filtered.length > 0 && showSuggestions) && (
+            (productsSearch.length > 0 && showSuggestions) && (
                 <div ref={suggsRef} className={styles.searchSuggestions}>
                     {
-                        filtered.map((p) => (
+                        productsSearch.map((p) => (
                             <div key={p.id} className={styles.suggRow} onClick={() => navToProduct(p.id)}>
                                 <img
                                     src={p.image}
