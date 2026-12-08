@@ -33,3 +33,7 @@ body {
   font-family: Arial, Helvetica, sans-serif;
   margin: 0px;
 }
+
+@media print {
+  nav, footer, button { display: none !important; }
+}

@@ -14,7 +14,7 @@ export interface Product {
 }
 
 export interface ProductFilters {
-    sortOrder : "most_expensive" | "least_expensive" | "alphabetical_ascending" | "alphabetical_descending";
+    sortOrder : "best_rated" | "worst_rated" | "most_expensive" | "least_expensive" | "alphabetical_ascending" | "alphabetical_descending";
     cat : string | undefined;
     currentPage : number;
     itemsPerPage : number;

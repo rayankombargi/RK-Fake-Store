@@ -2,6 +2,16 @@
 
     "sortBys": [
         {
+            "id": "best_rated",
+            "label": "Best Rated",
+            "value": "best_rated"
+        },
+        {
+            "id": "worst_rated",
+            "label": "Worst Rated",
+            "value": "worst_rated"
+        },
+        {
             "id": "most_expensive",
             "label": "Most Expensive",
             "value": "most_expensive"

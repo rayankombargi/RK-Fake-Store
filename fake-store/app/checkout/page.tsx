@@ -8,7 +8,7 @@ import CheckoutContainer from './components/CheckoutContainer'
 export default function Checkout() {
     return (
         <div className={styles.checkout}>
-            <Suspense>
+            <Suspense fallback={null}>
             <CartDetailsProvider>
                 <div className={styles.checkoutTop}>
                     <BackToCart/>

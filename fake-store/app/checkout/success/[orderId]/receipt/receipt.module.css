@@ -1,0 +1,14 @@
+.sheet {
+    max-width: 210mm;        /* A4 width */
+    margin: 24px auto;
+    padding: 32px;
+    background: #ffffff;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.15);
+}
+
+.items { width: 100%; border-collapse: collapse; margin: 24px 0; }
+.items th, .items td { text-align: left; padding: 8px; border-bottom: 1px solid #dddddd; }
+
+@media print {
+    .sheet { margin: 0; padding: 0; box-shadow: none; }
+}

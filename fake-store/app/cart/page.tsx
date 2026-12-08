@@ -9,7 +9,7 @@ export default function Cart() {
 
     return (
         <div className={styles.cart}>
-            <Suspense>
+            <Suspense fallback={null}>
                 <CartDetailsProvider>
                     <h1 className={styles.cartTitle}>Cart</h1>
                     <CartContainer/>

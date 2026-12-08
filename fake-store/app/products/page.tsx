@@ -11,7 +11,7 @@ export default function Products() {
     return (
      <div className={styles.products}>
         <ProductsProvider>
-            <Suspense>
+            <Suspense fallback={null}>
             <h1 className={styles.productsTitle}>Discover Our Products!</h1>
             <Filters/>
             <ProductList/>

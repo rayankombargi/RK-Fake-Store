@@ -125,7 +125,7 @@ function Navbar() {
                     </ul>
                 </div>
                 <div className={styles.searchWrap}>
-                    <Suspense>
+                    <Suspense fallback={null}>
                         <Search/>
                     </Suspense>
                 </div>

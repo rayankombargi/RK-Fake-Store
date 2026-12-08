@@ -11,8 +11,8 @@ export class OrdersController {
         return this.orderServices.getOrders();
     }
 
-    @Get()
-    getOrder(orderId: string) {
+    @Get(':orderId')
+    getOrder(@Param('orderId') orderId: string) {
         return this.orderServices.getSingleOrder(orderId);
     }
 

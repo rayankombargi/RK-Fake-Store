@@ -1,6 +1,7 @@
 import { error } from "console";
 import axios from "axios";
 import { apiUrl } from "@/lib/api";
+import { notFound } from "next/navigation";
 
 
 export interface OrderItem {
@@ -67,6 +68,17 @@ export async function createOrder(order : NewOrder) : Promise<string | null> {
         }
     } catch(e) {
         console.error("Failed to create Order: ", e);
+        return null;
+    }
+}
+
+export async function getOrder(orderId : string) : Promise<Order | null> {
+    try {
+        const response = await axios.get<Order>(apiUrl(`/orders/${orderId}`));
+        if (!response) throw new Error('Could not fetch the order')
+        return response.data;
+    } catch (error) {
+        console.error('Failed to fetch order', error)
         return null;
     }
 }

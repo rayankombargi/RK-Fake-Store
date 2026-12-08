@@ -9,6 +9,8 @@ import { useRouter } from 'next/navigation';
 import { routes, toCategory } from '@/app/utils/routes';
 import { isInStock } from '@/services/productService';
 
+import RatingContainer from './RatingContainer';
+
 export default memo(function ProductContainer() {
     const {product, loading} = useProduct();
     const {cart, setCart} = useCart();
@@ -99,6 +101,8 @@ export default memo(function ProductContainer() {
                 <h1 className={styles.title}>{product.title}</h1>
                 <p className={styles.price}>${product.price.toFixed(2)}</p>
 
+                <RatingContainer productRating={product.rating}/>
+                
                 <h2 className={styles.descriptionHeading}>Description</h2>
                 <p className={styles.description}>{product.description}</p>
                 {

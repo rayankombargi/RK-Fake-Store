@@ -1,6 +1,6 @@
 import { IsIn, IsInt, IsNotEmpty, IsNumber, IsOptional, IsString, Max, Min } from 'class-validator';
 
-const SORT_ORDERS = ['most_expensive', 'least_expensive', 'alphabetical_ascending', 'alphabetical_descending'] as const;
+const SORT_ORDERS = ['best_rated', 'worst_rated', 'most_expensive', 'least_expensive', 'alphabetical_ascending', 'alphabetical_descending'] as const;
 
 export class FilterProductsDto {
     @IsIn(SORT_ORDERS)

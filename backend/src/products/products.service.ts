@@ -36,6 +36,8 @@ export class ProductsService {
 
     async getFilteredProducts({sortOrder, cat, currentPage, itemsPerPage, minPrice, maxPrice} : FilterProductsDto) {
         const orderClause = new Map([
+            ['best_rated', desc(product.rating)],
+            ['worst_rated', asc(product.rating)],
             ['most_expensive', desc(product.price)],
             ['least_expensive', asc(product.price)],
             ['alphabetical_ascending', asc(product.title)],

@@ -12,7 +12,7 @@ export default async function Product({params} : {
     const { productId } = await params;
 
     return (
-        <Suspense>
+        <Suspense fallback={null}>
         <ProductProvider productId={Number(productId)}>
             <div className={styles.product}>
                 <ProductContainer/>

@@ -30,5 +30,6 @@ export const routes = {
     product: (id: number) => `/products/${id}`,
     cart: '/cart',
     checkout: '/checkout',
-    successOrder: (orderId: string) => `/checkout/success/${orderId}` 
+    successOrder: (orderId: string) => `/checkout/success/${orderId}`,
+    orderReceipt: (orderId: string) => `/checkout/success/${orderId}/receipt` 
 };

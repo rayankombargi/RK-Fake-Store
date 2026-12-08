@@ -46,11 +46,13 @@ export class OrdersService {
     }
     async getSingleOrder(orderId : string) {
         const [found] = await this.db.select(publicOrdersColumns).from(order).where(eq(order.id, orderId));
-        return found;
+        if (!found) throw new NotFoundException("Order not found.")
+        const items = await this.db.select().from(orderItem)
+        .where(eq(orderItem.orderId, orderId))
+
+        return {...found, items};
     }
     async createOrder(dto: CreateOrderDto) {
-
-        
 
         // 1. The delivery method is looked up on the server: the client only sends its id
         const delivery = DELIVERY_OPTIONS[dto.deliveryMethodId];

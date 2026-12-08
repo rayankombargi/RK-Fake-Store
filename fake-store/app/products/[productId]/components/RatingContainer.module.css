@@ -1,0 +1,39 @@
+.ratingContainer {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.stars {
+    position: relative;
+    display: inline-block;
+    color: var(--background-hover);
+}
+
+.filled {
+    position: absolute;
+    top: 0;
+    left: 0;
+    overflow: hidden;
+    color: #f5a623;
+}
+
+.row {
+    display: flex;
+    width: max-content;     /* keeps all 5 stars in one line while .filled clips them */
+}
+
+.star {
+    width: 22px;
+    height: 22px;
+    flex-shrink: 0;
+    fill: currentColor;
+}
+
+.value {
+    font-weight: 600;
+}
+
+.noRating {
+    color: #777777;
+}

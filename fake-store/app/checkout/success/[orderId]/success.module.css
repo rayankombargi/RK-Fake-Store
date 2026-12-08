@@ -5,6 +5,7 @@
     justify-content: center;
     min-height: 60vh;
     padding: 1rem;
+    gap: 50px;
 }
 
 .successMessage {
@@ -63,4 +64,27 @@
     .successIcon {
         animation: none;
     }
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;          /* stacks the buttons on narrow screens */
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    margin-top: 5%;
+}
+
+.continueButton {
+    padding: 10px 22px;
+    border: 2px solid var(--accent);
+    border-radius: var(--button-radius);
+    color: var(--accent);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.continueButton:hover {
+    background: var(--accent);
+    color: #ffffff;
 }
