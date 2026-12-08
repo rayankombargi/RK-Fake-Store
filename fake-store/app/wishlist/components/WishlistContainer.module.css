@@ -1,0 +1,30 @@
+.addToCart {
+    flex-shrink: 0;
+    padding: 10px 14px;
+    border: none;
+    border-radius: var(--button-radius);
+    background: var(--accent);
+    color: var(--background);
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.addToCart:hover:not(:disabled) {
+    background: var(--accent-hover);
+}
+
+.addToCart:disabled {
+    background: var(--disabled-button);
+    cursor: not-allowed;
+}
+
+.signIn {
+    text-align: center;
+    padding: 2rem;
+    margin: 0;
+}
+
+.signIn a {
+    color: var(--accent);
+    font-weight: 600;
+}

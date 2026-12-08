@@ -24,10 +24,16 @@ interface UserState {
     setCurrentUser: Dispatch<SetStateAction<UserSession | null>>
 }
 
+interface WishlistState {
+    wishlist: number[];
+    setWishlist: Dispatch<SetStateAction<number[]>>;
+}
+
 
 const ProductsContext = createContext<ProductsState | null>(null);
 const CartContext = createContext<CartState | null>(null);
 const UserContext = createContext<UserState | null>(null);
+const WishlistContext = createContext<WishlistState | null>(null);
 
 export function MainProvider({ children }: { children: ReactNode }) {
     const [products, setProducts] = useState<Product[]>([]);
@@ -36,7 +42,7 @@ export function MainProvider({ children }: { children: ReactNode }) {
     const [cart, setCart]  = useState<Record<number, number>>({});
     const [cartLoaded, setCartLoaded] = useState(false)
     const [currentUser, setCurrentUser] = useState<UserSession | null>(null)
-
+    const [wishlist, setWishlist] = useState<number[]>([]);
 
     useEffect(() => {
         try {
@@ -64,13 +70,19 @@ export function MainProvider({ children }: { children: ReactNode }) {
         console.log(currentUser?.username);
     }, [])
 
+    useEffect(() => {
+        setWishlist([1, 2, 3, 4, 5]);
+    }, [setWishlist])
+
 
 
     return (
         <ProductsContext.Provider value={{ products, setProducts, loading, productsSearch, setProductsSearch }}>
         <CartContext.Provider value={{cart, setCart, cartLoaded}}>
         <UserContext.Provider value={{currentUser, setCurrentUser}}>
+        <WishlistContext.Provider value={{wishlist, setWishlist}}>
             {children}
+        </WishlistContext.Provider>
         </UserContext.Provider>
         </CartContext.Provider>
         </ProductsContext.Provider>
@@ -92,6 +104,12 @@ export function useCart() {
 export function useUser() {
     const context = useContext(UserContext);
     if (!context) throw new Error('useUser must be used inside MainProvider');
+    return context;
+}
+
+export function useWishlist() {
+    const context = useContext(WishlistContext);
+    if (!context) throw new Error('useWishlist must be used inside MainProvider');
     return context;
 }
 

@@ -28,6 +28,7 @@ export const routes = {
         return qs ? `/products?${qs}` : '/products';
     },
     product: (id: number) => `/products/${id}`,
+    wishlist: '/wishlist',
     cart: '/cart',
     checkout: '/checkout',
     successOrder: (orderId: string) => `/checkout/success/${orderId}`,

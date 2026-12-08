@@ -1,0 +1,8 @@
+
+.wishlist {
+    display: flex;
+    flex-direction: column;
+}
+.wishlistTitle {
+    text-align: center;
+}

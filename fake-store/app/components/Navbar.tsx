@@ -8,7 +8,7 @@ import { usePathname, useRouter } from 'next/navigation';
 import { routes } from '../utils/routes';
 import Image from 'next/image';
 import Search from './Search';
-import { useCart, useUser } from '../context/MainContext';
+import { useCart, useUser, useWishlist } from '../context/MainContext';
 import { logout } from '@/services/userService';
 
 function AccountOptions() {
@@ -16,6 +16,8 @@ function AccountOptions() {
     const {currentUser, setCurrentUser} = useUser();
     const [profileOptions, setProfileOptions] = useState(false);
     const router = useRouter();
+    const [mounted, setMounted] = useState(false);
+    useEffect(() => setMounted(true), []);
 
     useEffect(() => {
         console.log("Render Navbar");
@@ -49,7 +51,7 @@ function AccountOptions() {
     return (
         <div className={styles.accountOptions}>
             <button className={styles.loginButton} onClick={toggleProfileOptions}>
-                {currentUser ? currentUser.username  : 'Hello, Sign in'}
+                {mounted && currentUser ? currentUser.username  : 'Hello, Sign in'}
             </button>
 
             { profileOptions && 
@@ -71,7 +73,28 @@ function AccountOptions() {
     );
 }
 
+function WhishlistLink({count, className} : {count : number, className? : string}) {
+    const [mounted, setMounted] = useState(false);
+    useEffect(() => setMounted(true), []);
+    return (
+        <div className={`${styles.wishlist} ${className ?? ''}`}>
+            <Link href={SITE_LINKS.wishlist.href} className={styles.wishlistIcon}>
+                <Image 
+                    src='/wishlist_light.svg'
+                    alt="Cart"
+                    width={32}
+                    height={32}
+                    className={styles.logo}                    
+                />   
+            </Link>
+            {mounted && count > 0 && (<p>{count}</p>)}
+        </div>
+    );
+}
+
 function CartLink({count, className} : {count : number, className? : string}) {
+    const [mounted, setMounted] = useState(false);
+    useEffect(() => setMounted(true), []);
     return (
         <div className={`${styles.cart} ${className ?? ''}`}>
             <Link href={SITE_LINKS.cart.href} className={styles.cartIcon}>
@@ -83,15 +106,19 @@ function CartLink({count, className} : {count : number, className? : string}) {
                     className={styles.logo}                    
                 />   
             </Link>
-            {count > 0 && (<p>{count}</p>)}
+            {mounted && count > 0 && (<p>{count}</p>)}
         </div>
     );
 }
 
 function Navbar() {
     const {cart} = useCart();
+    const {currentUser} = useUser();
+    const {wishlist} = useWishlist();
     const [menuOpen, setMenuOpen] = useState(false);
     const pathname = usePathname();
+    const [mounted, setMounted] = useState(false);
+    useEffect(() => setMounted(true), []);
 
     // Close the mobile menu whenever the route changes
     useEffect(() => {
@@ -102,6 +129,10 @@ function Navbar() {
         () => Object.values(cart).reduce((sum, qty) => sum + qty, 0),
         [cart]
     )
+    const totalWishlistItems = useMemo(
+        () => wishlist.length,
+    [wishlist])
+
     return (
         <header className={styles.header}>
             <nav className={styles.nav}>
@@ -123,6 +154,7 @@ function Navbar() {
                         </Link>
                     </li>
                     </ul>
+
                 </div>
                 <div className={styles.searchWrap}>
                     <Suspense fallback={null}>
@@ -144,6 +176,16 @@ function Navbar() {
                     <Link href={SITE_LINKS.discover.href} className={`${styles.link} ${styles.menuLink}`}>
                         {SITE_LINKS.discover.label}
                     </Link>
+                    {
+                        mounted && currentUser && (
+                            <>
+                                <Link href={SITE_LINKS.wishlist.href} className={`${styles.link} ${styles.menuLink}`}>
+                                    Wishlist
+                                </Link>
+                                <WhishlistLink count={totalWishlistItems} className={styles.desktopWishlist}/>
+                            </>
+                        )
+                    }
                     <AccountOptions/>
                     <CartLink count={totalCartItems} className={styles.desktopCart}/>
                 </div>

@@ -1,6 +1,6 @@
 'use client';
 import Image from 'next/image';
-import styles from './CartContainer.module.css'
+import styles from '@/app/components/ItemList.module.css'
 import { useEffect, useState, useRef, MouseEvent } from 'react';
 import { useCart } from '@/app/context/MainContext';
 import { useCartDetails } from '@/app/context/cartContext';

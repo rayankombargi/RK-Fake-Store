@@ -1,3 +1,4 @@
+import { routes } from "../utils/routes";
 
 export interface SiteLink {
     label: string,
@@ -7,22 +8,26 @@ export interface SiteLink {
 export const SITE_LINKS = {
     'home': {
         label: "Home",
-        'href': '/'
+        'href': routes.home
     },
     'discover': {
         label: 'Discover',
-        href: '/products'
+        href: routes.products
     },
     'login': {
         label: 'Login',
-        href: '/login'
+        href: routes.login
     },
     'register': {
         label: 'Register',
-        href: '/register'
+        href: routes.register
     },
     'cart': {
         label: 'Cart',
-        href: '/cart'
+        href: routes.cart
+    },
+    'wishlist': {
+        label: 'wishlist',
+        href: routes.wishlist
     }
 } satisfies Record<string, SiteLink>;

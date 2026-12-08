@@ -1,8 +1,9 @@
 'use client';
 import styles from './productContainer.module.css'
+import Image from 'next/image';
 import { memo, useEffect, useState } from "react";
 import { useProduct } from '@/app/context/productContext';
-import { useCart } from '@/app/context/MainContext';
+import { useCart, useUser, useWishlist } from '@/app/context/MainContext';
 import { Product } from '@/services/productService';
 import { Category, getCategory } from '@/services/categoryService';
 import { useRouter } from 'next/navigation';
@@ -14,6 +15,8 @@ import RatingContainer from './RatingContainer';
 export default memo(function ProductContainer() {
     const {product, loading} = useProduct();
     const {cart, setCart} = useCart();
+    const {wishlist, setWishlist} = useWishlist();
+    const {currentUser} = useUser();
     const router = useRouter();
     const [cartQuantity, setCartQuantity]= useState<number>(1);
     const [category, setCategory] = useState<Category | null>(null);
@@ -62,6 +65,16 @@ export default memo(function ProductContainer() {
     const increaseQuantity = () => {
         const newQuantity = product ? Math.min(cartQuantity + 1, product?.stockQuantity) : cartQuantity + 1;
         validateCartQuantity(newQuantity);       
+    }
+
+    const triggerAddToRemoveFromWishlist = (id : number) => {
+        if (product) {
+            if (wishlist.includes(id)) {
+                setWishlist(wishlist.filter((productId) => productId !== id));
+            } else {
+                setWishlist([...wishlist, id]);
+            }
+        }
     }
 
     if (loading) {
@@ -146,12 +159,34 @@ export default memo(function ProductContainer() {
                     )
                 }
 
-                <button type="button" className={styles.addToCart}
-                    onClick={() => triggerAddToCart(product.id)}
-                    disabled={!isInStock(product)}
-                >
-                    Add to cart
-                </button>
+                <div className={styles.actionButtons}>
+                    {
+                        isInStock(product) && (
+                            <button type="button" className={styles.addToCart}
+                                onClick={() => triggerAddToCart(product.id)}
+                                disabled={!isInStock(product)}
+                            >
+                                Add to cart
+                            </button>
+                        )
+                    }
+                    {
+                        currentUser && (
+                            <button type="button" className={styles.addToWishlist}
+                                onClick={() => triggerAddToRemoveFromWishlist(product.id)}
+                            >
+                                <Image
+                                    src='/wishlist_light.svg'
+                                    width={20}
+                                    height={20}
+                                    alt=""
+                                />
+                                wishlist
+                            </button>   
+                        )
+                    }
+                </div>
+
             </div>
         </section>
     )
