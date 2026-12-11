@@ -72,3 +72,9 @@ export const orderItem = mysqlTable('order_items', {
     price: decimal('price', {precision: 10, scale: 2, mode: 'number'}).notNull(),
     quantity: int('quantity').notNull(),
 });
+
+export const wishlistItem = mysqlTable('wishlist_items', {
+    id: int().autoincrement().primaryKey(),
+    userId: int('user_id').references(() => user.id, { onDelete: 'set null' }),
+    productId: int('product_id').references(() => product.id, { onDelete: 'set null' }),
+})

@@ -4,6 +4,7 @@ import { createContext, useContext, useEffect, useState, ReactNode, Dispatch, Se
 import { Product, getProducts } from "../../services/productService";
 import { UserSession } from '../../services/userService'
 import {fetchCurrentUser} from '@/services/userService'
+import {getUserWishlistItems, updateUserWishlistItems} from '@/services/wishlistService'
 
 interface ProductsState {
     products: Product[];
@@ -27,6 +28,7 @@ interface UserState {
 interface WishlistState {
     wishlist: number[];
     setWishlist: Dispatch<SetStateAction<number[]>>;
+    wishlistLoaded: boolean;
 }
 
 
@@ -43,6 +45,8 @@ export function MainProvider({ children }: { children: ReactNode }) {
     const [cartLoaded, setCartLoaded] = useState(false)
     const [currentUser, setCurrentUser] = useState<UserSession | null>(null)
     const [wishlist, setWishlist] = useState<number[]>([]);
+    const [wishlistOwner, setWishlistOwner] = useState<number | null>(null);
+    const [wishlistLoaded, setWishlistLoaded] = useState(false);
 
     useEffect(() => {
         try {
@@ -70,9 +74,36 @@ export function MainProvider({ children }: { children: ReactNode }) {
         console.log(currentUser?.username);
     }, [])
 
+
     useEffect(() => {
-        setWishlist([1, 2, 3, 4, 5]);
-    }, [setWishlist])
+        if (!currentUser) {
+            setWishlist([]);
+            setWishlistOwner(null);
+            setWishlistLoaded(false);
+            return;
+        }
+        let ignore = false;
+        setWishlistLoaded(false);
+        getUserWishlistItems(currentUser.sub).then((ids) => {
+            if (ignore) return;
+            if (ids) {
+                setWishlist(ids);
+                setWishlistOwner(currentUser.sub);
+            }
+            setWishlistLoaded(true);   // the request finished, even if it failed
+        });
+        return () => {
+            ignore = true;
+        };
+    }, [currentUser])
+
+
+    useEffect(() => {
+        if (!currentUser || wishlistOwner !== currentUser.sub) return;
+        // don't setWishlist with the result: that would run this effect again, forever
+        void updateUserWishlistItems(currentUser.sub, wishlist);
+    }, [wishlist, wishlistOwner, currentUser])
+
 
 
 
@@ -80,7 +111,7 @@ export function MainProvider({ children }: { children: ReactNode }) {
         <ProductsContext.Provider value={{ products, setProducts, loading, productsSearch, setProductsSearch }}>
         <CartContext.Provider value={{cart, setCart, cartLoaded}}>
         <UserContext.Provider value={{currentUser, setCurrentUser}}>
-        <WishlistContext.Provider value={{wishlist, setWishlist}}>
+        <WishlistContext.Provider value={{wishlist, setWishlist, wishlistLoaded}}>
             {children}
         </WishlistContext.Provider>
         </UserContext.Provider>

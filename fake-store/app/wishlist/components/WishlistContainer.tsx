@@ -12,24 +12,23 @@ import { routes } from '@/app/utils/routes';
 
 export default function WishlistContainer() {
     const {currentUser} = useUser();
-    const {wishlist, setWishlist} = useWishlist();
+    const {wishlist, setWishlist, wishlistLoaded} = useWishlist();
     const {cart, setCart} = useCart();
     const [items, setItems] = useState<Product[]>([]);
-    const [loading, setLoading] = useState(true);
     const router = useRouter();
     const maxItemTitleLength = 45;
 
     useEffect(() => {
+        if (!wishlistLoaded) return;
         let cancelled = false;
         Promise.all(wishlist.map((id) => getSingleProduct(id))).then((results) => {
             if (cancelled) return;
             setItems(results.filter((p): p is Product => p !== null));
-            setLoading(false);
         });
         return () => {
             cancelled = true;
         };
-    }, [wishlist]);
+    }, [wishlist, wishlistLoaded]);
 
     const removeFromWishlist = (id : number) => {
         setWishlist((wishlist) => wishlist.filter((item) => item !== id));
@@ -54,7 +53,7 @@ export default function WishlistContainer() {
         )
     }
 
-    if (loading) {
+    if (!wishlistLoaded) {
         return (
             <div className={styles.cartContainer}>
                 <p className={styles.loading}>Loading Wishlist...</p>
@@ -68,7 +67,7 @@ export default function WishlistContainer() {
     return (
         <div className={styles.cartContainer}>
         {
-            visibleItems.length > 0 ? (
+            wishlist.length > 0 ? (     // not `visibleItems`: it's empty while products are fetched
                 <div className={styles.cartItemList}>
                     {visibleItems.map((prod) => (
                         <div className={styles.cartItemRow} key={prod.id} onClick={(e) => directToProduct(prod.id, e)}>

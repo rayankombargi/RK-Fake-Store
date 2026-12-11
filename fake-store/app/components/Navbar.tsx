@@ -49,18 +49,18 @@ function AccountOptions() {
     }
 
     return (
-        <div className={styles.accountOptions}>
+        <div ref={profOptionsRef} className={styles.accountOptions}>
             <button className={styles.loginButton} onClick={toggleProfileOptions}>
                 {mounted && currentUser ? currentUser.username  : 'Hello, Sign in'}
             </button>
 
             { profileOptions && 
                 (currentUser ? (
-                    <div ref={profOptionsRef} className={styles.accountOptionsPanel}>
+                    <div className={styles.accountOptionsPanel}>
                         <p className={styles.link} onClick={toggleLogout}>Logout</p>
                     </div>
                 ) : (
-                    <div ref={profOptionsRef} className={styles.accountOptionsPanel}>
+                    <div className={styles.accountOptionsPanel}>
                         <Link href={SITE_LINKS.login.href} className={styles.link}>
                             {SITE_LINKS.login.label}
                         </Link>
