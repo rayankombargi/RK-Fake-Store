@@ -8,6 +8,7 @@ import { useUser } from '@/app/context/MainContext';
 import { useCartDetails } from '@/app/context/cartContext';
 import { useCheckout } from '@/app/context/checkoutContext';
 import type { FormInformation } from '@/app/context/checkoutContext';
+import { discountedPrice } from '@/services/productService';
 
 export default function CardInfoForm() {
     const {setOrder, setFormInfo, setReviewConfirm, cardTypes, deliveryMethods, deliveryMethodId, setDeliveryMethodId, deliveryMethod} = useCheckout();
@@ -60,7 +61,7 @@ export default function CardInfoForm() {
                 billingZip: cardDetails.zip_code,
                 paymentBrand: cardDetails.card_type,
                 paymentLast4: cardDetails.card_number.slice(-4),
-                items: cartItems.map((p) => ({ id: 0, orderId: '', productId: p.id, title: p.title, price: p.price, quantity: cart[p.id] })),
+                items: cartItems.map((p) => ({ id: 0, orderId: '', productId: p.id, title: p.title, price: discountedPrice(p), quantity: cart[p.id] })),
                 subtotal: subTotalBill,
                 deliveryMethodId: deliveryMethod.id,
             }

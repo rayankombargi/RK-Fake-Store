@@ -105,10 +105,12 @@ export async function cartProductStockQuantity(id : number) : Promise<number> {
     }
 }
 
-export async function isInStock(product : Product | null) {
+export function isInStock(product : Product | null) : boolean {
     if (product)
         return (product.stockQuantity > 0);
+    return false;
 }
+
 
 export async function idInStock(id : number) {
     try {
@@ -121,6 +123,19 @@ export async function idInStock(id : number) {
     }
 }
 
+export function isOnSale(product : Product | null) : boolean {
+    if (product)
+        return (product.discountPercentage && product.discountPercentage > 0 || false)
+    return false;
+}
 
+
+export function discountedPrice(product : Product) : number {
+    if (product?.discountPercentage) {
+        return (product.price * (100-product.discountPercentage) * 0.01);
+    }
+    
+    return product.price;
+}
 
 

@@ -1,6 +1,6 @@
 import { BadRequestException, Injectable, Inject, NotFoundException, ConflictException } from '@nestjs/common';
 import { eq, gte, inArray, and, sql } from 'drizzle-orm';
-import { order, orderItem, product } from '../database/schema';
+import { order, orderItem, product, deliveryMethod } from '../database/schema';
 import { CreateOrderDto } from './dto/create-order.dto';
 
 import {DRIZZLE, type Database} from '../database/database.module'
@@ -28,12 +28,6 @@ export const publicOrdersColumns = {
     status: order.status,
 };
 
-const DELIVERY_OPTIONS: Record<string, { label: string; cost: number }> = {
-    pickup:   { label: 'Store Pickup',      cost: 0 },
-    standard: { label: 'Standard Delivery', cost: 5 },
-    express:  { label: 'Express Delivery',  cost: 15 },
-};
-
 @Injectable()
 export class OrdersService {
     constructor(@Inject(DRIZZLE) private readonly db: Database){}
@@ -51,7 +45,7 @@ export class OrdersService {
     async createOrder(dto: CreateOrderDto) {
 
         // 1. The delivery method is looked up on the server: the client only sends its id
-        const delivery = DELIVERY_OPTIONS[dto.deliveryMethodId];
+        const delivery = await this.db.select().from(deliveryMethod).where(eq(deliveryMethod.id,dto.deliveryMethodId));
         if (!delivery) {
             throw new BadRequestException(`Unknown delivery method "${dto.deliveryMethodId}"`);
         }
@@ -64,7 +58,7 @@ export class OrdersService {
 
         // 3. Title and price come from the products table, never from the request
         const products = await this.db
-            .select({ id: product.id, title: product.title, price: product.price })
+            .select({ id: product.id, title: product.title, price: product.price, discount: product.discountPercentage })
             .from(product)
             .where(inArray(product.id, [...quantities.keys()]));
         if (products.length !== quantities.size) {
@@ -73,9 +67,8 @@ export class OrdersService {
 
         // 4. Totals are calculated here (in cents to avoid 0.1 + 0.2 float errors)
         const subtotalCents = products.reduce(
-            (sum, p) => sum + Math.round(p.price * 100) * quantities.get(p.id)!, 0);
+            (sum, p) => sum + Math.round(p.price * ((100 - p.discount) * 0.01) * 100) * quantities.get(p.id)!, 0);
         const subtotal = subtotalCents / 100;
-        const total = (subtotalCents + delivery.cost * 100) / 100;
 
         // 5. MySQL can't return the inserted row, so the id is generated here
         const id = crypto.randomUUID();
@@ -113,7 +106,7 @@ export class OrdersService {
                     orderId: id,
                     productId: p.id,
                     title: p.title,
-                    price: p.price,
+                    price: p.price * ((100 - p.discount) * 0.01),
                     quantity: quantities.get(p.id)!,
                 })),
             );

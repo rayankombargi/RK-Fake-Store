@@ -8,6 +8,7 @@ import { truncate } from '@/app/context/MainContext';
 import ProceedToCheckoutSection from './CheckoutContainer';
 import { useRouter } from 'next/navigation';
 import { routes } from '@/app/utils/routes';
+import PriceTag from '@/app/components/PriceTag';
 
 export default function CartContainer() {
     const { cart, setCart } = useCart();
@@ -92,10 +93,7 @@ export default function CartContainer() {
                                 className={styles.itemIcon}
                             />
                             <p className={styles.cartItemTitle}>{truncate(prod.title,maxItemTitleLength)}</p>
-                            <p>${(prod.price * (cart[prod.id] ?? 0)).toFixed(2)}</p>
-                            {
-                                
-                            }
+                            <PriceTag product={prod} quantity={cart[prod.id] ?? 0}/>
                             <div ref={quantityRef} className={styles.quantity}>
                                 <button type="button" onClick={() => decreaseItemQuantity(prod.id)} className={styles.quantityIncreaseDecrease} aria-label="Decrease quantity">
                                     -

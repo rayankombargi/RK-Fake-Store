@@ -1,0 +1,1 @@
+ALTER TABLE `products` MODIFY COLUMN `discount_percentage` decimal(5,2) NOT NULL;

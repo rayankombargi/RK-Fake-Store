@@ -1,5 +1,5 @@
 import { Injectable, Inject, NotFoundException } from '@nestjs/common';
-import { eq, and } from 'drizzle-orm';
+import { eq, and, asc } from 'drizzle-orm';
 import { DRIZZLE, type Database } from '../database/database.module';
 import {deliveryMethod} from '../database/schema';
 
@@ -8,7 +8,9 @@ export class DeliveryMethodsService {
     constructor(@Inject(DRIZZLE) private readonly db: Database){}
 
     getDeliveryMethods() {
-        return this.db.select().from(deliveryMethod).where(eq(deliveryMethod.active, true));
+        return this.db.select().from(deliveryMethod)
+            .where(eq(deliveryMethod.active, true))
+            .orderBy(asc(deliveryMethod.cost), asc(deliveryMethod.id));
     }
 
     async getDeliveryMethod(methodId : string) {

@@ -11,7 +11,7 @@ export default function ProceedToCheckoutSection({subTotalBill} : {subTotalBill 
     }
     return (
         <div className={styles.checkoutContainer}>
-            <p>Subtotal Bill: ${subTotalBill}</p>
+            <p>Subtotal Bill: ${subTotalBill.toFixed(2)}</p>
             <button className={styles.checkoutButton}
                 onClick={directToCheckout}
             >

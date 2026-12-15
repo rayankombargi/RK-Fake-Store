@@ -9,6 +9,7 @@ import wishlistStyles from './WishlistContainer.module.css'
 import { useCart, useUser, useWishlist, truncate } from '@/app/context/MainContext';
 import { getSingleProduct, Product } from '@/services/productService';
 import { routes } from '@/app/utils/routes';
+import PriceTag from '@/app/components/PriceTag';
 
 export default function WishlistContainer() {
     const {currentUser} = useUser();
@@ -79,7 +80,7 @@ export default function WishlistContainer() {
                                 className={styles.itemIcon}
                             />
                             <p className={styles.cartItemTitle}>{truncate(prod.title,maxItemTitleLength)}</p>
-                            <p>${prod.price.toFixed(2)}</p>
+                            <PriceTag product={prod}/>
 
                             <button type="button" className={wishlistStyles.addToCart}
                                 onClick={() => addToCart(prod)}

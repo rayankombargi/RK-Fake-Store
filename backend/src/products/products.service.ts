@@ -17,6 +17,7 @@ export const publicProductsColumns = {
     rating: product.rating,
     ratingCount: product.ratingCount,
     stockQuantity: product.stockQuantity,
+    discountPercentage: product.discountPercentage,
     image: product.image,
 };
 

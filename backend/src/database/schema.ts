@@ -27,7 +27,7 @@ export const product = mysqlTable('products', {
     rating: decimal('rating', {precision: 2, scale: 1, mode: 'number'}),    // average, 1.0 to 5.0; null until rated
     ratingCount: int('rating_count').notNull().default(0),
     stockQuantity: int('stock_quantity').notNull().default(0),
-    discountPercentage: decimal('discount_percentage', {precision: 5, scale: 2, mode: 'number'}).default(0),
+    discountPercentage: decimal('discount_percentage', {precision: 5, scale: 2, mode: 'number'}).notNull().default(0),
     // path inside the frontend's public folder, e.g. "/products/electronics/12.jpg"
     image: varchar('image', {length: 512}),
 }, (table) => [
@@ -85,3 +85,15 @@ export const wishlistItem = mysqlTable('wishlist_items', {
     userId: int('user_id').references(() => user.id, { onDelete: 'set null' }),
     productId: int('product_id').references(() => product.id, { onDelete: 'set null' }),
 })
+
+export const review = mysqlTable('user_product_review', {
+    id: int().autoincrement().primaryKey(),
+    userId: int('user_id').references(() => user.id, { onDelete: 'cascade' }),
+    productId: int('product_id').references(() => product.id, { onDelete: 'cascade' }),
+    userRating: decimal('user_product_rating', {precision: 2, scale: 1, mode: 'number'}).notNull().default(0.0),
+    reviewTitle: varchar('review_title', {length: 255}).notNull(),
+    reviewDescription: varchar('review_description', {length: 2048}).notNull(),
+    date: datetime('date').notNull().default(sql`CURRENT_TIMESTAMP`),
+}, (table) => [
+    check('review_rating_range', sql`${table.userRating} is null or (${table.userRating} >= 1 and ${table.userRating} <= 5)`)
+]);

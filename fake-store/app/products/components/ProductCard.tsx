@@ -6,7 +6,7 @@ import { Product } from '@/services/productService';
 import { truncate, useCart } from '@/app/context/MainContext';
 import { useRouter } from 'next/navigation';
 import { routes } from '@/app/utils/routes';
-import { isInStock } from '@/services/productService';
+import { isInStock, isOnSale, discountedPrice } from '@/services/productService';
 
 
 export default memo(function ProductCard({product} : {product : Product}) {
@@ -32,6 +32,13 @@ export default memo(function ProductCard({product} : {product : Product}) {
     
     return (
         <div className={styles.card} onClick={(e) => navToProduct(product.id, e)}>
+            {
+                isOnSale(product) && (
+                    <div className={styles.saleBadge}>
+                        {product.discountPercentage}% off
+                    </div>
+                )
+            }
             <img
                 src={product.image}
                 alt="prodImg"
@@ -42,7 +49,17 @@ export default memo(function ProductCard({product} : {product : Product}) {
             />
             <div className={styles.cardInfo}>
                 <span className={styles.name}>{truncate(product.title, maxTitleLen)}</span>
-                <p className={styles.price}>${product.price} USD</p>
+                {
+                    product.discountPercentage && isOnSale(product) ? (
+                        <p className={styles.price}>
+                            <span className={styles.salePrice}>${discountedPrice(product).toFixed(2)}</span>
+                            <s className={styles.strikedPrice}>${product.price.toFixed(2)}</s>
+                            <span className={styles.currency}>USD</span>
+                        </p>
+                    ) : (
+                        <p className={styles.price}>${product.price} USD</p>
+                    )
+                }
                 <button className={styles.cartButton}
                     onClick={() => triggerAddToCart(product.id)}
                     ref={cartButtonRef}

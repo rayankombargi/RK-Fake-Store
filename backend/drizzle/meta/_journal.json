@@ -36,6 +36,20 @@
       "when": 1797322357144,
       "tag": "0004_striped_dorian_gray",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "5",
+      "when": 1797332914063,
+      "tag": "0005_freezing_gauntlet",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "5",
+      "when": 1797344476986,
+      "tag": "0006_mysterious_sphinx",
+      "breakpoints": true
     }
   ]
 }

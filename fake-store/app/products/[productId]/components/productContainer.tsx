@@ -11,6 +11,7 @@ import { routes, toCategory } from '@/app/utils/routes';
 import { isInStock } from '@/services/productService';
 
 import RatingContainer from './RatingContainer';
+import PriceTag from '@/app/components/PriceTag';
 
 export default memo(function ProductContainer() {
     const {product, loading} = useProduct();
@@ -112,7 +113,7 @@ export default memo(function ProductContainer() {
                     )
                 }
                 <h1 className={styles.title}>{product.title}</h1>
-                <p className={styles.price}>${product.price.toFixed(2)}</p>
+                <PriceTag product={product} className={styles.price}/>
 
                 <RatingContainer productRating={product.rating}/>
                 

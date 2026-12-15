@@ -1,0 +1,19 @@
+.priceTag {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    line-height: 1.2;
+}
+
+.salePrice {
+    color: var(--discount);
+    font-weight: 700;
+}
+
+/* em, so it scales with whatever font size the wrapper has */
+.strikedPrice {
+    font-size: 0.7em;
+    font-weight: 400;
+    color: var(--striked-text);
+    text-decoration: line-through;
+}

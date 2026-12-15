@@ -2,7 +2,7 @@
 
 import { createContext, useContext, useState, ReactNode, useEffect, useMemo } from "react";
 import { useCart } from '@/app/context/MainContext';
-import { getProductsFromCart, Product } from '@/services/productService';
+import { getProductsFromCart, Product, discountedPrice } from '@/services/productService';
 
 interface CartDetailsState {
   cartItems : Product[];
@@ -46,7 +46,7 @@ export default function CartDetailsProvider({children} : {children : ReactNode})
     }, [cart, cartLoaded]);
 
     const subTotalBill = useMemo(
-        () => cartItems.reduce((sum, p) => sum + p.price * (cart[p.id] ?? 0), 0),
+        () => cartItems.reduce((sum, p) => sum + discountedPrice(p) * (cart[p.id] ?? 0), 0),
         [cartItems, cart]
     );
 
