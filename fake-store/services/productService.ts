@@ -1,3 +1,4 @@
+
 import axios from "axios";
 import { apiUrl } from "@/lib/api";
 
@@ -10,6 +11,7 @@ export interface Product {
     rating: number,
     ratingCount: number,
     stockQuantity: number,
+    discountPercentage: number | null,
     image: string,
 }
 
@@ -103,7 +105,7 @@ export async function cartProductStockQuantity(id : number) : Promise<number> {
     }
 }
 
-export function isInStock(product : Product | null) {
+export async function isInStock(product : Product | null) {
     if (product)
         return (product.stockQuantity > 0);
 }

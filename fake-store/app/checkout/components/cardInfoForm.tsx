@@ -9,9 +9,8 @@ import { useCartDetails } from '@/app/context/cartContext';
 import { useCheckout } from '@/app/context/checkoutContext';
 import type { FormInformation } from '@/app/context/checkoutContext';
 
-
 export default function CardInfoForm() {
-    const {setOrder, setFormInfo, setReviewConfirm, cardTypes, deliveryOptions, deliveryMethodId, setDeliveryMethodId} = useCheckout();
+    const {setOrder, setFormInfo, setReviewConfirm, cardTypes, deliveryMethods, deliveryMethodId, setDeliveryMethodId, deliveryMethod} = useCheckout();
     const [cardTypeId, setCardTypeId] = useState(cardTypes[0].id);
     const cardType = cardTypes.find((type) => type.id === cardTypeId) ?? cardTypes[0];
     const maxCardLength = Math.max(...cardType.cardLengths);
@@ -26,16 +25,9 @@ export default function CardInfoForm() {
             const form = e.target;
             const formData = new FormData(form);
 
-            // formData.get() is string | File | null, so check it against the real options
-            const deliveryValue = formData.get('delivery-method');
-            const deliveryOption = deliveryOptions.find((option) => option.id === deliveryValue);
-            if (!deliveryOption) {
-                console.error('Invalid delivery method: ', deliveryValue);
-                return;
+            if (!deliveryMethod) {
+                throw new Error("No delivery method selected.")
             }
-
-            const deliveryMethod = deliveryOptions.find((option) => option.id === deliveryMethodId);
-            const total : number = deliveryMethod ? (subTotalBill + deliveryMethod.cost) : (subTotalBill);
 
             const cardDetails : FormInformation = {
                 first_name: String(formData.get('first-name')),
@@ -47,8 +39,6 @@ export default function CardInfoForm() {
                 city: String(formData.get('city')),
                 state_province: String(formData.get('state-province')),
                 zip_code: String(formData.get('zip-code')),
-
-                delivery_method: deliveryOption.id,
 
                 name_on_card: String(formData.get('name-on-card')),
                 card_type: String(formData.get('card-type')),
@@ -72,10 +62,7 @@ export default function CardInfoForm() {
                 paymentLast4: cardDetails.card_number.slice(-4),
                 items: cartItems.map((p) => ({ id: 0, orderId: '', productId: p.id, title: p.title, price: p.price, quantity: cart[p.id] })),
                 subtotal: subTotalBill,
-                deliveryCost: deliveryMethod?.cost ?? 0,
-                total: total,
-                deliveryMethodId: deliveryMethod?.id || "pickup",
-                deliveryMethod: deliveryMethod?.label || "Store Pickup",
+                deliveryMethodId: deliveryMethod.id,
             }
             setOrder(order);
             setFormInfo(cardDetails);
@@ -84,6 +71,7 @@ export default function CardInfoForm() {
 
         } catch(err) {
             console.error("Error Creating Order: ", err)
+            return;
         }
     }
 
@@ -138,7 +126,8 @@ export default function CardInfoForm() {
                 <div className={styles.formDetailsContainer}>
                     <p>Delivery Method</p>
                     <div className={styles.deliveryOptions} role='radiogroup' aria-label='Delivery method'>
-                        {deliveryOptions.map((option) => (
+                        {deliveryMethods.length === 0 && <p>Loading delivery methods...</p>}
+                        {deliveryMethods.map((option) => (
                             <label className={styles.deliveryOption} key={option.id}>
                                 <input type='radio' name='delivery-method' value={option.id}
                                     checked={deliveryMethodId === option.id}
@@ -197,7 +186,7 @@ export default function CardInfoForm() {
                     </div>
                 </div>
 
-                <button type='submit' className={styles.PayButton}>Pay Now</button>
+                <button type='submit' className={styles.PayButton} disabled={!deliveryMethod}>Pay Now</button>
             </form>
         </section>
     )

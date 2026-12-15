@@ -1,0 +1,2 @@
+ALTER TABLE `products` ADD `discount_percentage` decimal(5,2) DEFAULT 0;--> statement-breakpoint
+ALTER TABLE `products` ADD CONSTRAINT `products_discount_percentage_min` CHECK (`products`.`discount_percentage` is null or `products`.`discount_percentage` >= 0);

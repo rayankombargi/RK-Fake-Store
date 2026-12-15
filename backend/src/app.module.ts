@@ -20,6 +20,7 @@ import { CategoryModule } from './category/category.module';
 import { WishlistItemsController } from './wishlist-items/wishlist-items.controller';
 import { WishlistItemsModule } from './wishlist-items/wishlist-items.module';
 import { WishlistItemsService } from './wishlist-items/wishlist-items.service';
+import { DeliveryMethodsModule } from './delivery-methods/delivery-methods.module';
 
 
 @Module({
@@ -30,7 +31,7 @@ import { WishlistItemsService } from './wishlist-items/wishlist-items.service';
     DatabaseModule, 
     UsersModule, 
     ProductsModule, 
-    OrdersModule, OrderItemsModule, AuthModule, CategoryModule, WishlistItemsModule
+    OrdersModule, OrderItemsModule, AuthModule, CategoryModule, WishlistItemsModule, DeliveryMethodsModule
   ],
   controllers: [AppController, UsersController, ProductsController, OrdersController, OrderItemsController, WishlistItemsController],
   providers: [AppService, UsersService, ProductsService, OrdersService, OrderItemsService, WishlistItemsService],

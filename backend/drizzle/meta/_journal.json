@@ -22,6 +22,20 @@
       "when": 1796732389871,
       "tag": "0002_magenta_mister_fear",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "5",
+      "when": 1797103746211,
+      "tag": "0003_delivery_methods",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "5",
+      "when": 1797322357144,
+      "tag": "0004_striped_dorian_gray",
+      "breakpoints": true
     }
   ]
 }

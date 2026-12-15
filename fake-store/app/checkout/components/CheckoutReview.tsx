@@ -12,7 +12,9 @@ import type { FormInformation } from '@/app/context/checkoutContext';
 export default function CheckoutReview() {
     const { setCart } = useCart();
     const { currentUser } = useUser();
-    const {order, formInfo, cardTypes, setLoadPaymentProcess, setReviewConfirm, triggerPaymentSuccess} = useCheckout();
+    const {order, formInfo, cardTypes, deliveryMethods, setLoadPaymentProcess, setReviewConfirm, triggerPaymentSuccess} = useCheckout();
+
+
     const onCancel = () => {
         setReviewConfirm(false);
     }
@@ -50,6 +52,9 @@ export default function CheckoutReview() {
     if (!order) return null;
 
     const cardLabel = cardTypes.find((type) => type.id === order.paymentBrand)?.label ?? order.paymentBrand;
+    const orderDelivery = deliveryMethods.find((method) => method.id === order.deliveryMethodId);
+    const deliveryCost = orderDelivery?.cost ?? 0;
+    const total = order.subtotal + deliveryCost;
 
     return (
         <div className={styles.overlay} role='dialog' aria-modal='true' aria-labelledby='review-title'
@@ -85,8 +90,8 @@ export default function CheckoutReview() {
                     </div>
                     <section  className={styles.section}>
                         <h3 className={styles.sectionTitle}>Delivery Method</h3>
-                        <p>{order.deliveryMethod}</p>
-                        {(order.total - order.subtotal === 0) ? (<p>FREE</p>) : (<p>${(order.total - order.subtotal)}</p>)}
+                        <p>{orderDelivery?.label}</p>
+                        <p>{deliveryCost === 0 ? 'FREE' : `$${deliveryCost.toFixed(2)}`}</p>
 
                     </section>
                     <section className={styles.section}>
@@ -106,7 +111,7 @@ export default function CheckoutReview() {
                         <span>Subtotal</span>
                         <span>${order.subtotal.toFixed(2)}</span>
                         <span>Total</span>
-                        <span>${order.total.toFixed(2)}</span>
+                        <span>${total.toFixed(2)}</span>
                     </p>
                 </div>
 
@@ -115,7 +120,7 @@ export default function CheckoutReview() {
                         Edit details
                     </button>
                     <button type='button' className={styles.confirmButton} onClick={triggerConfirm}>
-                        Confirm &amp; Pay ${order.total.toFixed(2)}
+                        Confirm &amp; Pay ${total.toFixed(2)}
                     </button>
                 </div>
             </div>

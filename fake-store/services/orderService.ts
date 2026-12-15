@@ -1,3 +1,4 @@
+'use server';
 import { error } from "console";
 import axios from "axios";
 import { apiUrl } from "@/lib/api";
@@ -33,10 +34,7 @@ export interface Order {
     paymentLast4: string;
 
     subtotal: number;
-    deliveryCost: number;
-    total: number;
     deliveryMethodId: string;
-    deliveryMethod: string;
 
     status: "pending" | "received";
 

@@ -1,5 +1,5 @@
 import { sql } from 'drizzle-orm';
-import { int, decimal, varchar, char, mysqlTable, mysqlEnum, datetime, check } from 'drizzle-orm/mysql-core';
+import { int, decimal, varchar, char, mysqlTable, mysqlEnum, datetime, check, boolean } from 'drizzle-orm/mysql-core';
 
 export const user = mysqlTable('users', {
   id: int().autoincrement().primaryKey(),
@@ -27,12 +27,21 @@ export const product = mysqlTable('products', {
     rating: decimal('rating', {precision: 2, scale: 1, mode: 'number'}),    // average, 1.0 to 5.0; null until rated
     ratingCount: int('rating_count').notNull().default(0),
     stockQuantity: int('stock_quantity').notNull().default(0),
+    discountPercentage: decimal('discount_percentage', {precision: 5, scale: 2, mode: 'number'}).default(0),
     // path inside the frontend's public folder, e.g. "/products/electronics/12.jpg"
     image: varchar('image', {length: 512}),
 }, (table) => [
     check('products_rating_range', sql`${table.rating} is null or (${table.rating} >= 1 and ${table.rating} <= 5)`),
+    check('products_discount_percentage_min', sql`${table.discountPercentage} is null or ${table.discountPercentage} >= 0`),
 ]);
 
+export const deliveryMethod = mysqlTable('delivery_methods', {
+    id: varchar('id', {length: 30}).primaryKey(), 
+    label: varchar('label', {length: 100}).notNull(),
+    description: varchar('description', {length: 255}),
+    cost: decimal('cost', {precision: 10, scale: 2, mode: 'number'}).notNull().default(0),
+    active: boolean('active').notNull().default(true),
+});
 
 export const order = mysqlTable('orders', {
     // random id (not a counter) so order URLs can't be guessed
@@ -55,10 +64,8 @@ export const order = mysqlTable('orders', {
     paymentLast4: char('payment_last4', {length: 4}).notNull(),
 
     subtotal: decimal('subtotal', {precision: 10, scale: 2, mode: 'number'}).notNull(),
-    deliveryCost: decimal('delivery_cost', {precision: 10, scale: 2, mode: 'number'}).notNull().default(0),
-    total: decimal('total', {precision: 10, scale: 2, mode: 'number'}).notNull(),
-    deliveryMethodId: varchar('delivery_method_id', {length: 30}).notNull(),
-    deliveryMethod: varchar('delivery_method', {length: 100}).notNull(),
+    // can't be deleted while orders use it (retire it with active = false instead)
+    deliveryMethodId: varchar('delivery_method_id', {length: 30}).notNull().references(() => deliveryMethod.id),
 
     status: mysqlEnum('status', ['pending', 'received']).notNull().default('pending'),
 });

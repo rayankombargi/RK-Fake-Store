@@ -9,10 +9,9 @@ import { truncate } from '@/app/context/MainContext';
 export default function CartItemsReview() {
 
     const {cartItems, subTotalBill, loadingCartDetails} = useCartDetails();
-    const {deliveryMethodId, deliveryOptions} = useCheckout();
+    const {deliveryMethod} = useCheckout();
     const {cart} = useCart();
     const maxItemTitleLength = 45;
-    const deliveryMethod = deliveryOptions.find((option) => option.id === deliveryMethodId);
 
     if (loadingCartDetails) {
         return (

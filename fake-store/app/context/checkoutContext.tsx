@@ -1,9 +1,10 @@
 'use client';
 
-import { createContext, useContext, useState, ReactNode, Dispatch, SetStateAction } from 'react';
+import { createContext, useContext, useEffect, useState, ReactNode, Dispatch, SetStateAction } from 'react';
 import { useRouter } from 'next/navigation';
 import { routes } from '@/app/utils/routes';
 import { NewOrder } from '@/services/orderService';
+import { type DeliveryMethod, getDeliveryMethods } from '@/services/deliveryService';
 
 import cardTypesData from '@/app/data/cardTypesData.json'
 
@@ -18,22 +19,12 @@ export interface FormInformation {
     state_province: string;
     zip_code: string;
 
-    delivery_method: string;
-
     name_on_card: string;
     card_type: string;
     card_number: string;
     expiry: string;
     cvv: string;
 }
-
-export interface DeliveryOption {
-    id: string;
-    label: string;
-    description: string;
-    cost: number;
-}
-
 
 export interface CardType {
     id: string;
@@ -55,9 +46,10 @@ export interface CheckoutState {
     setFormInfo: Dispatch<SetStateAction<FormInformation | null>>,
 
     cardTypes: CardType[],
-    deliveryOptions: DeliveryOption[],
+    deliveryMethods: DeliveryMethod[],                  // empty until loaded
     deliveryMethodId: string,
     setDeliveryMethodId: Dispatch<SetStateAction<string>>,
+    deliveryMethod: DeliveryMethod | null,              // the selected one
 
     triggerPaymentSuccess: (orderId : string) => void,
 }
@@ -73,8 +65,21 @@ export default function CheckoutProvider({children} : {children : ReactNode}) {
     const [order, setOrder] = useState<NewOrder | null>(null);
     const [formInfo, setFormInfo] = useState<FormInformation | null>(null);
 
-    const { cardTypes, deliveryOptions } = cardTypesData;
-    const [deliveryMethodId, setDeliveryMethodId] = useState<string>(deliveryOptions[0].id);
+    const { cardTypes } = cardTypesData;
+
+    const [deliveryMethods, setDeliveryMethods] = useState<DeliveryMethod[]>([]);
+    const [deliveryMethodId, setDeliveryMethodId] = useState<string>('');
+    const deliveryMethod = deliveryMethods.find((method) => method.id === deliveryMethodId) ?? null;
+
+    useEffect(() => {
+        let ignore = false;
+        getDeliveryMethods().then((methods) => {
+            if (ignore) return;
+            setDeliveryMethods(methods);
+            setDeliveryMethodId((current) => current || methods[0]?.id || '');   // preselect the first one
+        });
+        return () => { ignore = true; };
+    }, []);
 
     const triggerPaymentSuccess = (orderId : string) => {
         router.push(routes.successOrder(orderId));
@@ -86,7 +91,7 @@ export default function CheckoutProvider({children} : {children : ReactNode}) {
             reviewConfirm, setReviewConfirm,
             order, setOrder,
             formInfo, setFormInfo,
-            cardTypes, deliveryOptions, deliveryMethodId, setDeliveryMethodId,
+            cardTypes, deliveryMethods, deliveryMethodId, setDeliveryMethodId, deliveryMethod,
             triggerPaymentSuccess,
         }}>
             {children}

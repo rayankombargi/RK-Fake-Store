@@ -24,11 +24,7 @@ export const publicOrdersColumns = {
     paymentLast4: order.paymentLast4,
 
     subtotal: order.subtotal,
-    deliveryCost: order.deliveryCost,
-    total: order.total,
     deliveryMethodId: order.deliveryMethodId,
-    deliveryMethod: order.deliveryMethod,
-
     status: order.status,
 };
 
@@ -110,10 +106,7 @@ export class OrdersService {
                 paymentBrand: dto.payment.brand,
                 paymentLast4: dto.payment.last4,
                 subtotal,
-                deliveryCost: delivery.cost,
-                total,
                 deliveryMethodId: dto.deliveryMethodId,
-                deliveryMethod: delivery.label,
             });
             await tx.insert(orderItem).values(
                 products.map((p) => ({
