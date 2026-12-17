@@ -1,0 +1,132 @@
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 1.25rem;
+    border: 1px solid #e5e7eb;
+    border-radius: var(--card-radius);
+}
+
+.heading {
+    margin: 0;
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.starPicker {
+    display: flex;
+    gap: 0.25rem;
+    margin: 0;
+    padding: 0;
+    border: none;
+}
+
+.starPicker legend {
+    margin-bottom: 0.25rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.star, .filledStar {
+    position: relative;
+    cursor: pointer;
+    fill: #d1d5db;
+}
+
+.filledStar {
+    fill: #f5a623;
+}
+
+.star svg, .filledStar svg {
+    display: block;
+    width: 2rem;
+    height: 2rem;
+    transition: scale 150ms ease;
+}
+
+.star:hover svg, .filledStar:hover svg {
+    scale: 1.15;
+}
+
+/* the radio stays focusable for keyboard users, but the star is what's seen */
+.star input, .filledStar input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.star input:focus-visible + svg, .filledStar input:focus-visible + svg {
+    outline: 2px solid var(--accent);
+    border-radius: 4px;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.field input, .field textarea {
+    padding: 0.6rem 0.75rem;
+    border: 1px solid #d1d5db;
+    border-radius: var(--card-radius);
+    background: var(--background);
+    color: var(--foreground);
+    font: inherit;
+    font-weight: 400;
+}
+
+.field textarea {
+    resize: vertical;
+}
+
+.field input:focus-visible, .field textarea:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: -1px;
+}
+
+.submit {
+    align-self: flex-start;
+    padding: 0.7rem 1.5rem;
+    border: none;
+    border-radius: var(--button-radius);
+    background: var(--accent);
+    color: #fff;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.submit:hover {
+    background: var(--accent-hover);
+}
+
+.submit:disabled {
+    background: var(--disabled-button);
+    cursor: not-allowed;
+}
+
+.error, .success {
+    margin: 0;
+    font-size: 0.85rem;
+}
+
+.error {
+    color: var(--discount);
+}
+
+.success {
+    color: #15803d;
+}
+
+.loading {
+    margin: 0;
+    opacity: 0.6;
+}
+
+@media (max-width: 700px) {
+    .submit {
+        align-self: stretch;
+    }
+}

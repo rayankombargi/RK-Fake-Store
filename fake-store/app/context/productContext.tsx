@@ -5,6 +5,7 @@ import {Product, getSingleProduct } from "../../services/productService";
 interface ProductState {
     product: Product | null;
     loading: boolean;
+    refreshProduct: () => Promise<void>;    // refetches without showing the loading state
 }
 
 const ProductContext = createContext<ProductState | null>(null);
@@ -19,8 +20,14 @@ export default function ProductProvider({children, productId} : {children : Reac
             setLoading(false)
         )
     }, [productId])
+
+    const refreshProduct = async () => {
+        const updated = await getSingleProduct(productId);
+        if (updated) setProduct(updated);
+    }
+
     return (
-        <ProductContext.Provider value={{product, loading}}>
+        <ProductContext.Provider value={{product, loading, refreshProduct}}>
             {children}
         </ProductContext.Provider>
     )

@@ -1,0 +1,158 @@
+.reviewsContainer {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    margin: 1.5rem;
+    padding: 1.5rem;
+    background: var(--background);
+    color: var(--foreground);
+    border-radius: var(--card-radius);
+    box-shadow: 0 1px 3px rgb(0 0 0 / 0.3);
+}
+
+.title {
+    margin: 0;
+    font-size: 1.4rem;
+    font-weight: 700;
+}
+
+.signIn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1.25rem;
+    border: 1px dashed var(--accent);
+    border-radius: var(--card-radius);
+}
+
+.signInLinks {
+    display: flex;
+    gap: 0.75rem;
+}
+
+.primaryLink, .secondaryLink {
+    padding: 0.6rem 1.4rem;
+    border: 1px solid var(--accent);
+    border-radius: var(--button-radius);
+    font-weight: 600;
+}
+
+.primaryLink {
+    background: var(--accent);
+    color: #fff;
+}
+
+.primaryLink:hover {
+    background: var(--accent-hover);
+}
+
+.secondaryLink {
+    color: var(--accent);
+}
+
+.secondaryLink:hover {
+    background: var(--background-hover);
+}
+
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 1rem;
+}
+
+.filters label {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.filters select {
+    padding: 0.35rem 0.5rem;
+    border: 1px solid #d1d5db;
+    border-radius: var(--card-radius);
+    background: var(--background);
+    color: var(--foreground);
+}
+
+.list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.review {
+    padding: 1rem 0;
+    border-top: 1px solid #e5e7eb;
+}
+
+.reviewHeader {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+}
+
+.meta {
+    font-size: 0.8rem;
+    color: var(--striked-text);
+}
+
+.reviewTitle {
+    margin: 0.5rem 0 0.25rem;
+    font-size: 1rem;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.reviewDescription {
+    margin: 0;
+    line-height: 1.6;
+    opacity: 0.85;
+    white-space: pre-line;          /* keep the writer's line breaks */
+    overflow-wrap: anywhere;
+}
+
+.empty {
+    margin: 0;
+    padding: 1.5rem;
+    text-align: center;
+    font-weight: 600;
+    opacity: 0.6;
+}
+
+.pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+}
+
+.pagination button {
+    padding: 0.5rem 1rem;
+    border: none;
+    border-radius: var(--button-radius);
+    background: var(--accent);
+    color: #fff;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.pagination button:disabled {
+    background: var(--disabled-button);
+    cursor: not-allowed;
+}
+
+@media (max-width: 700px) {
+    .reviewsContainer {
+        padding: 1rem;
+    }
+
+    .filters {
+        justify-content: space-between;
+    }
+}

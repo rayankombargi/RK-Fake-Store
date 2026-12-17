@@ -21,6 +21,9 @@ import { WishlistItemsController } from './wishlist-items/wishlist-items.control
 import { WishlistItemsModule } from './wishlist-items/wishlist-items.module';
 import { WishlistItemsService } from './wishlist-items/wishlist-items.service';
 import { DeliveryMethodsModule } from './delivery-methods/delivery-methods.module';
+import { ReviewsModule } from './reviews/reviews.module';
+import { ReviewsController } from './reviews/reviews.controller';
+import { ReviewsService } from './reviews/reviews.service';
 
 
 @Module({
@@ -31,9 +34,9 @@ import { DeliveryMethodsModule } from './delivery-methods/delivery-methods.modul
     DatabaseModule, 
     UsersModule, 
     ProductsModule, 
-    OrdersModule, OrderItemsModule, AuthModule, CategoryModule, WishlistItemsModule, DeliveryMethodsModule
+    OrdersModule, OrderItemsModule, AuthModule, CategoryModule, WishlistItemsModule, DeliveryMethodsModule, ReviewsModule
   ],
-  controllers: [AppController, UsersController, ProductsController, OrdersController, OrderItemsController, WishlistItemsController],
-  providers: [AppService, UsersService, ProductsService, OrdersService, OrderItemsService, WishlistItemsService],
+  controllers: [AppController, UsersController, ProductsController, OrdersController, OrderItemsController, WishlistItemsController, ReviewsController],
+  providers: [AppService, UsersService, ProductsService, OrdersService, OrderItemsService, WishlistItemsService, ReviewsService],
 })
 export class AppModule {}
